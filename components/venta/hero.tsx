@@ -50,21 +50,21 @@ export default function Hero({
 
       <div className="container mx-auto px-4 relative z-20">
         <div className="max-w-4xl mx-auto text-center mt-6 md:mt-0">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6">
             {t("title")}
           </h1>
-          <p className="text-xl text-white/90 mb-8">
+          <p className="text-base sm:text-lg md:text-xl text-white/90 mb-6 sm:mb-8">
             {t("description")}
           </p>
 
-          <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-2xl">
+          <div className="bg-white/10 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-white/20 shadow-2xl w-full">
             {/* Pestañas de Selección: Venta / Alquiler / Todos */}
-            <div className="flex justify-center mb-6">
-              <div className="inline-flex bg-white/10 p-1.5 rounded-2xl border border-white/20 backdrop-blur-md gap-1">
+            <div className="flex justify-center mb-4 sm:mb-6">
+              <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto bg-white/10 p-1.5 rounded-2xl border border-white/20 backdrop-blur-md gap-1">
                 <button
                   type="button"
                   onClick={() => handleOperationChange("")}
-                  className={`px-6 py-2 text-sm font-semibold rounded-xl transition-all duration-300 ease-in-out active:scale-95 ${!filters.operation
+                  className={`w-full sm:w-auto px-3 sm:px-6 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all duration-300 ease-in-out active:scale-95 text-center truncate ${!filters.operation
                       ? "bg-white text-blue-900 shadow-lg scale-100"
                       : "text-white/80 hover:text-white hover:bg-white/10"
                     }`}
@@ -74,7 +74,7 @@ export default function Hero({
                 <button
                   type="button"
                   onClick={() => handleOperationChange("venta")}
-                  className={`px-6 py-2 text-sm font-semibold rounded-xl transition-all duration-300 ease-in-out active:scale-95 ${filters.operation === "venta"
+                  className={`w-full sm:w-auto px-3 sm:px-6 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all duration-300 ease-in-out active:scale-95 text-center truncate ${filters.operation === "venta"
                       ? "bg-white text-blue-900 shadow-lg scale-100"
                       : "text-white/80 hover:text-white hover:bg-white/10"
                     }`}
@@ -84,7 +84,7 @@ export default function Hero({
                 <button
                   type="button"
                   onClick={() => handleOperationChange("alquiler")}
-                  className={`px-6 py-2 text-sm font-semibold rounded-xl transition-all duration-300 ease-in-out active:scale-95 ${filters.operation === "alquiler"
+                  className={`w-full sm:w-auto px-3 sm:px-6 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all duration-300 ease-in-out active:scale-95 text-center truncate ${filters.operation === "alquiler"
                       ? "bg-white text-blue-900 shadow-lg scale-100"
                       : "text-white/80 hover:text-white hover:bg-white/10"
                     }`}
@@ -94,7 +94,7 @@ export default function Hero({
                 <button
                   type="button"
                   onClick={() => handleOperationChange("traspaso")}
-                  className={`px-6 py-2 text-sm font-semibold rounded-xl transition-all duration-300 ease-in-out active:scale-95 ${filters.operation === "traspaso"
+                  className={`w-full sm:w-auto px-3 sm:px-6 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all duration-300 ease-in-out active:scale-95 text-center truncate ${filters.operation === "traspaso"
                       ? "bg-white text-blue-900 shadow-lg scale-100"
                       : "text-white/80 hover:text-white hover:bg-white/10"
                     }`}
@@ -105,10 +105,10 @@ export default function Hero({
             </div>
 
             {/* Grid de Filtros */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
 
               {/* Búsqueda por Referencia / ID */}
-              <div className="relative">
+              <div className="relative min-w-0">
                 <input
                   type="text"
                   name="searchRef"
@@ -120,7 +120,7 @@ export default function Hero({
               </div>
 
               {/* Tipo de Propiedad */}
-              <div>
+              <div className="min-w-0">
                 <select
                   name="propertyType"
                   value={filters.propertyType}
@@ -139,7 +139,7 @@ export default function Hero({
               </div>
 
               {/* Ciudad */}
-              <div>
+              <div className="min-w-0">
                 <select
                   name="city"
                   value={filters.city}
@@ -158,7 +158,7 @@ export default function Hero({
               </div>
 
               {/* Zona / Barrio */}
-              <div>
+              <div className="min-w-0">
                 <select
                   name="zone"
                   value={filters.zone}
@@ -177,7 +177,7 @@ export default function Hero({
               </div>
 
               {/* Precio Mínimo */}
-              <div>
+              <div className="min-w-0">
                 <select
                   name="minPrice"
                   value={filters.minPrice}
@@ -208,7 +208,7 @@ export default function Hero({
               </div>
 
               {/* Precio Máximo */}
-              <div>
+              <div className="min-w-0">
                 <select
                   name="maxPrice"
                   value={filters.maxPrice}
@@ -242,11 +242,11 @@ export default function Hero({
 
             {/* Botón de Limpiar / Reset */}
             {hasActiveFilters && (
-              <div className="mt-4 flex justify-end">
+              <div className="mt-4 flex justify-center sm:justify-end">
                 <button
                   type="button"
                   onClick={onReset}
-                  className="inline-flex items-center gap-2 text-sm text-white/80 hover:text-white bg-white/10 hover:bg-white/20 px-4 py-2 rounded-xl transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-sm text-white/80 hover:text-white bg-white/10 hover:bg-white/20 px-4 py-2.5 sm:py-2 rounded-xl transition-all"
                 >
                   <RotateCcw size={16} />
                   {t("actions.clearFilters")}

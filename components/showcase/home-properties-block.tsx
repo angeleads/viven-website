@@ -52,34 +52,41 @@ export function selectShowcaseProperties(list: Property[], limit = 6): Property[
 }
 
 /**
- * Selecciona la propiedad destacada principal para el Hero de la Home
+ * Selecciona las propiedades destacadas para el Hero de la Home.
+ * Incluye todas las propiedades con destacado === 2 o destacado === 1
+ * (ordenadas por nivel de destacado y precio descendente), con fallback a la de mayor precio.
  */
-export function selectFeaturedHeroProperty(list: Property[]): Property | null {
-  if (!Array.isArray(list) || list.length === 0) return null;
+export function selectFeaturedHeroProperties(list: Property[]): Property[] {
+  if (!Array.isArray(list) || list.length === 0) return [];
 
   const getPrice = (item: Property) =>
     typeof item.price === "number" ? item.price : Number(item.price) || 0;
 
-  const outstanding = list.filter((p) => Number(p.destacado) === 2);
-  if (outstanding.length > 0) {
-    return outstanding.reduce(
-      (max, item) => (getPrice(item) > getPrice(max) ? item : max),
-      outstanding[0]
-    );
-  }
+  const featured = list
+    .filter((p) => Number(p.destacado) === 2 || Number(p.destacado) === 1)
+    .sort((a, b) => {
+      const destDiff = Number(b.destacado || 0) - Number(a.destacado || 0);
+      if (destDiff !== 0) return destDiff;
+      return getPrice(b) - getPrice(a);
+    });
 
-  const featured = list.filter((p) => Number(p.destacado) === 1);
   if (featured.length > 0) {
-    return featured.reduce(
-      (max, item) => (getPrice(item) > getPrice(max) ? item : max),
-      featured[0]
-    );
+    return featured;
   }
 
-  return list.reduce(
+  const mostExpensive = list.reduce(
     (max, item) => (getPrice(item) > getPrice(max) ? item : max),
     list[0]
   );
+
+  return mostExpensive ? [mostExpensive] : [];
+}
+
+/**
+ * Selecciona la propiedad destacada principal para el Hero de la Home
+ */
+export function selectFeaturedHeroProperty(list: Property[]): Property | null {
+  return selectFeaturedHeroProperties(list)[0] ?? null;
 }
 
 export default function HomePropertiesBlock() {
@@ -123,14 +130,14 @@ export default function HomePropertiesBlock() {
     [properties]
   );
 
-  const featuredProperty = useMemo(
-    () => selectFeaturedHeroProperty(properties),
+  const featuredProperties = useMemo(
+    () => selectFeaturedHeroProperties(properties),
     [properties]
   );
 
   return (
     <>
-      <Hero featuredProperty={featuredProperty} loading={loading} />
+      <Hero featuredProperties={featuredProperties} loading={loading} />
       <PropertySection properties={showcaseProperties} loading={loading} />
     </>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Property } from "@/types/property";
@@ -17,8 +17,11 @@ import {
   PhoneCall,
 } from "lucide-react";
 
+const ROTATION_INTERVAL_MS = 2 * 60 * 1000; // 2 minutos
+
 interface HeroProps {
   featuredProperty?: Property | null;
+  featuredProperties?: Property[];
   loading?: boolean;
 }
 
@@ -60,16 +63,18 @@ function formatPrice(
 
 export default function Hero({
   featuredProperty: propProperty,
+  featuredProperties: propProperties,
   loading: propLoading,
 }: HeroProps) {
   const t = useTranslations("showcase.hero");
   const locale = useLocale();
-  const [fetchedProperty, setFetchedProperty] = useState<Property | null>(null);
+  const [fetchedProperties, setFetchedProperties] = useState<Property[]>([]);
   const [internalLoading, setInternalLoading] = useState<boolean>(false);
+  const [activeIndex, setActiveIndex] = useState<number>(0);
 
-  // Si no se pasa featuredProperty por props, el Hero la busca por sí mismo en /api/properties
+  // Si no se pasan propiedades destacadas por props, el Hero las busca en /api/properties
   useEffect(() => {
-    if (!propProperty && propLoading === undefined) {
+    if (!propProperty && propProperties === undefined && propLoading === undefined) {
       setInternalLoading(true);
       fetch(`/api/properties?idioma=${encodeURIComponent(locale)}`)
         .then((res) => {
@@ -78,8 +83,26 @@ export default function Hero({
         })
         .then((data) => {
           if (Array.isArray(data) && data.length > 0) {
-            const topProperty = getMostExpensive(data);
-            if (topProperty) setFetchedProperty(topProperty);
+            const getPrice = (item: Property) =>
+              typeof item.price === "number" ? item.price : Number(item.price) || 0;
+            const featured = data
+              .filter(
+                (p: Property) =>
+                  Number(p.destacado) === 2 || Number(p.destacado) === 1,
+              )
+              .sort((a: Property, b: Property) => {
+                const destDiff =
+                  Number(b.destacado || 0) - Number(a.destacado || 0);
+                if (destDiff !== 0) return destDiff;
+                return getPrice(b) - getPrice(a);
+              });
+
+            if (featured.length > 0) {
+              setFetchedProperties(featured);
+            } else {
+              const topProperty = getMostExpensive(data);
+              if (topProperty) setFetchedProperties([topProperty]);
+            }
           }
         })
         .catch((err) => {
@@ -89,10 +112,47 @@ export default function Hero({
           setInternalLoading(false);
         });
     }
-  }, [propProperty, propLoading, locale]);
+  }, [propProperty, propProperties, propLoading, locale]);
+
+  const heroProperties = useMemo(() => {
+    if (propProperties && propProperties.length > 0) return propProperties;
+    if (propProperty) return [propProperty];
+    return fetchedProperties;
+  }, [propProperties, propProperty, fetchedProperties]);
+
+  useEffect(() => {
+    if (heroProperties.length <= 1) {
+      setActiveIndex(0);
+      return;
+    }
+
+    const updateIndex = () => {
+      setActiveIndex(
+        Math.floor(Date.now() / ROTATION_INTERVAL_MS) % heroProperties.length,
+      );
+    };
+
+    updateIndex();
+
+    let intervalId: ReturnType<typeof setInterval> | undefined;
+    const msUntilNextChange =
+      ROTATION_INTERVAL_MS - (Date.now() % ROTATION_INTERVAL_MS);
+
+    const timeoutId = setTimeout(() => {
+      updateIndex();
+      intervalId = setInterval(updateIndex, ROTATION_INTERVAL_MS);
+    }, msUntilNextChange);
+
+    return () => {
+      clearTimeout(timeoutId);
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, [heroProperties.length]);
 
   // Selección final de la propiedad a renderizar
-  const activeProperty = propProperty || fetchedProperty || null;
+  const safeIndex =
+    heroProperties.length > 0 ? activeIndex % heroProperties.length : 0;
+  const activeProperty = heroProperties[safeIndex] || null;
   const isLoading = propLoading !== undefined ? propLoading : internalLoading;
   const shouldShowFeaturedSection = Boolean(activeProperty);
 
@@ -142,7 +202,7 @@ export default function Hero({
           <div
             className={`${shouldShowFeaturedSection ? "lg:col-span-7" : "lg:col-span-12"} space-y-8 text-left mt-4 md:mt-0`}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs md:text-sm font-medium shadow-inner">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs md:text-sm font-medium shadow-inner mt-10">
               <span>{t("badge")}</span>
             </div>
 
@@ -181,7 +241,7 @@ export default function Hero({
                   <Building2 className="w-5 h-5 text-blue-400" />
                 </div>
                 <div>
-                  <p className="text-xl font-bold text-white">+500</p>
+                  <p className="text-xl font-bold text-white">+50</p>
                   <p className="text-xs text-slate-300">
                     {t("metrics.properties")}
                   </p>
@@ -234,6 +294,7 @@ export default function Hero({
                   {/* Fotografía principal y Precio */}
                   <div className="relative h-60 w-full rounded-2xl overflow-hidden group bg-slate-900">
                     <img
+                      key={activeProperty?.id ?? safeIndex}
                       src={imageUrl}
                       alt={title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -315,7 +376,7 @@ export default function Hero({
               )}
 
               {/* Insignias Flotantes */}
-              <div className="hidden sm:flex absolute -top-6 -right-4 bg-slate-900/90 backdrop-blur-xl border border-white/20 rounded-2xl p-3 shadow-xl items-center gap-3 z-30">
+              <div className="hidden lg:flex absolute -top-6 -right-4 bg-slate-900/90 backdrop-blur-xl border border-white/20 rounded-2xl p-3 shadow-xl items-center gap-3 z-30">
                 <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
@@ -328,7 +389,7 @@ export default function Hero({
               </div>
 
               <Link href="/empresa/#team-section">
-                <div className="hidden sm:flex absolute -bottom-6 -left-6 bg-slate-900/90 backdrop-blur-xl border border-white/20 rounded-2xl p-3 shadow-xl items-center gap-3 z-30 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-105 hover:bg-slate-900 hover:border-blue-500/50 hover:shadow-blue-500/10 hover:shadow-2xl cursor-pointer group">
+                <div className="hidden lg:flex absolute -bottom-6 -left-6 bg-slate-900/90 backdrop-blur-xl border border-white/20 rounded-2xl p-3 shadow-xl items-center gap-3 z-30 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-105 hover:bg-slate-900 hover:border-blue-500/50 hover:shadow-blue-500/10 hover:shadow-2xl cursor-pointer group">
                   <div className="p-2 rounded-xl bg-blue-500/20 text-blue-400 transition-transform duration-300 group-hover:scale-110 group-hover:bg-blue-500/30">
                     <PhoneCall className="w-5 h-5 transition-transform duration-300 group-hover:rotate-12" />
                   </div>

@@ -18,6 +18,8 @@ const LANGUAGES: { code: AppLocale; labelKey: string }[] = [
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
+  const [isMobileLangOpen, setIsMobileLangOpen] = useState(false);
+  const [selectedMobileHref, setSelectedMobileHref] = useState<string | null>(null);
   const langDropdownRef = useRef<HTMLDivElement>(null);
 
   const t = useTranslations();
@@ -25,9 +27,29 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
 
+  const currentLanguage =
+    LANGUAGES.find((lang) => lang.code === locale) ?? LANGUAGES[0];
+
   const handleLanguageChange = (nextLocale: AppLocale) => {
     router.replace(pathname, { locale: nextLocale });
     setIsLangOpen(false);
+    setIsMobileLangOpen(false);
+  };
+
+  const handleMobileLinkSelect = (href: string) => {
+    setSelectedMobileHref(href);
+    setTimeout(() => {
+      setIsMenuOpen(false);
+      setIsMobileLangOpen(false);
+      setSelectedMobileHref(null);
+    }, 160);
+  };
+
+  const toggleMobileMenu = () => {
+    setIsMenuOpen((prev) => {
+      if (prev) setIsMobileLangOpen(false);
+      return !prev;
+    });
   };
 
   // Cerrar el dropdown de idioma al hacer clic fuera de él
@@ -47,38 +69,38 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm">
       <div className="container mx-auto px-4 py-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center">
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 sm:gap-5 shrink-0">
             <Link
               href="/"
-              className="flex items-center"
+              className="flex items-center shrink-0"
               aria-label="Viven Inmobiliaria home"
             >
               <Image
                 src="/logos/viven-logo.png"
                 alt="Viven Logo"
-                width={140}
-                height={60}
-                className="h-16 w-auto"
+                width={359}
+                height={350}
+                className="h-12 sm:h-16 w-auto shrink-0 object-contain"
               />
             </Link>
             <Link
               href="https://www.remax.es/buscador-de-oficinas/barcelona/vilanova-i-la-geltru/todos/remax-viven/"
-              className="ml-5 flex items-center"
+              className="flex items-center shrink-0"
               aria-label="Viven Plus company page"
             >
               <Image
                 src="/logos/logo-viven-remax-black-blue.png"
                 alt="Viven Inmobiliaria"
-                width={120}
-                height={40}
-                className="h-14 w-auto"
+                width={1080}
+                height={540}
+                className="h-10 sm:h-14 w-auto shrink-0 object-contain"
               />
             </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
             <NavLink href="/" pathname={pathname}>
               {t("nav.home")}
             </NavLink>
@@ -107,8 +129,8 @@ export default function Navbar() {
                 aria-expanded={isLangOpen}
               >
                 <Globe className="h-4 w-4 text-gray-500" />
-                <span className="uppercase font-semibold text-xs tracking-wider">
-                  {locale}
+                <span className="text-xs font-medium">
+                  {t(currentLanguage.labelKey)}
                 </span>
                 <ChevronDown
                   className={`h-3.5 w-3.5 text-gray-400 transition-transform duration-200 ${isLangOpen ? "rotate-180" : ""}`}
@@ -124,18 +146,13 @@ export default function Navbar() {
                         key={lang.code}
                         type="button"
                         onClick={() => handleLanguageChange(lang.code)}
-                        className={`w-full flex items-center justify-between px-3.5 py-2 text-xs font-medium transition-colors ${
+                        className={`w-full flex items-center justify-between px-3.5 py-2 text-xs font-medium transition-colors focus:outline-none ${
                           isSelected
                             ? "bg-blue-50 text-blue-600 font-semibold"
                             : "text-gray-700 hover:bg-gray-50"
                         }`}
                       >
-                        <span className="flex items-center gap-2">
-                          <span className="uppercase text-[10px] bg-gray-100 px-1.5 py-0.5 rounded font-mono text-gray-600">
-                            {lang.code}
-                          </span>
-                          {t(lang.labelKey)}
-                        </span>
+                        <span>{t(lang.labelKey)}</span>
                         {isSelected && (
                           <Check className="h-3.5 w-3.5 text-blue-600" />
                         )}
@@ -149,102 +166,151 @@ export default function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-gray-700 p-2 rounded-lg hover:bg-gray-100"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            type="button"
+            className="lg:hidden text-gray-700 p-2 rounded-lg hover:bg-gray-100 shrink-0 transition-transform duration-200 active:scale-90"
+            onClick={toggleMobileMenu}
+            aria-expanded={isMenuOpen}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            <span
+              className={`block transition-transform duration-300 ease-in-out ${
+                isMenuOpen ? "rotate-90" : "rotate-0"
+              }`}
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </span>
           </button>
         </div>
       </div>
 
       {/* Mobile Navigation */}
-      {isMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 shadow-lg">
-          <div className="container mx-auto px-4 py-3">
-            <nav className="flex flex-col space-y-3 py-2">
-              <MobileNavLink
-                href="/"
-                pathname={pathname}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {t("nav.home")}
-              </MobileNavLink>
-              <MobileNavLink
-                href="/propiedades"
-                pathname={pathname}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {t("nav.properties")}
-              </MobileNavLink>
-              <MobileNavLink
-                href="/administrador-de-fincas"
-                pathname={pathname}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {t("nav.propertyManager")}
-              </MobileNavLink>
-              <MobileNavLink
-                href="/empresa"
-                pathname={pathname}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {t("nav.company")}
-              </MobileNavLink>
-              <MobileNavLink
-                href="/inversion"
-                pathname={pathname}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {t("nav.inversion")}
-              </MobileNavLink>
-              <MobileNavLink
-                href="/contacto"
-                pathname={pathname}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {t("nav.contact")}
-              </MobileNavLink>
+      <div
+        className={`lg:hidden grid transition-all duration-300 ease-in-out ${
+          isMenuOpen
+            ? "grid-rows-[1fr] opacity-100"
+            : "grid-rows-[0fr] opacity-0 pointer-events-none"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="bg-white border-t border-gray-100 shadow-lg max-h-[calc(100vh-4.5rem)] overflow-y-auto">
+            <div
+              className={`container mx-auto px-4 py-3 transition-all duration-300 ease-out ${
+                isMenuOpen ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
+              }`}
+            >
+              <nav className="flex flex-col space-y-1 py-2">
+                <MobileNavLink
+                  href="/"
+                  pathname={pathname}
+                  isSelected={selectedMobileHref === "/"}
+                  onClick={() => handleMobileLinkSelect("/")}
+                >
+                  {t("nav.home")}
+                </MobileNavLink>
+                <MobileNavLink
+                  href="/propiedades"
+                  pathname={pathname}
+                  isSelected={selectedMobileHref === "/propiedades"}
+                  onClick={() => handleMobileLinkSelect("/propiedades")}
+                >
+                  {t("nav.properties")}
+                </MobileNavLink>
+                <MobileNavLink
+                  href="/administrador-de-fincas"
+                  pathname={pathname}
+                  isSelected={selectedMobileHref === "/administrador-de-fincas"}
+                  onClick={() => handleMobileLinkSelect("/administrador-de-fincas")}
+                >
+                  {t("nav.propertyManager")}
+                </MobileNavLink>
+                <MobileNavLink
+                  href="/empresa"
+                  pathname={pathname}
+                  isSelected={selectedMobileHref === "/empresa"}
+                  onClick={() => handleMobileLinkSelect("/empresa")}
+                >
+                  {t("nav.company")}
+                </MobileNavLink>
+                <MobileNavLink
+                  href="/inversion"
+                  pathname={pathname}
+                  isSelected={selectedMobileHref === "/inversion"}
+                  onClick={() => handleMobileLinkSelect("/inversion")}
+                >
+                  {t("nav.inversion")}
+                </MobileNavLink>
+                <MobileNavLink
+                  href="/contacto"
+                  pathname={pathname}
+                  isSelected={selectedMobileHref === "/contacto"}
+                  onClick={() => handleMobileLinkSelect("/contacto")}
+                >
+                  {t("nav.contact")}
+                </MobileNavLink>
 
-              {/* Selector de Idioma Mobile Estilizado */}
-              <div className="pt-3 mt-2 border-t border-gray-100">
-                <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
-                  {t("language.label")}
-                </p>
-                <div className="grid grid-cols-2 gap-2">
-                  {LANGUAGES.map((lang) => {
-                    const isSelected = locale === lang.code;
-                    return (
-                      <button
-                        key={lang.code}
-                        type="button"
-                        onClick={() => {
-                          handleLanguageChange(lang.code);
-                          setIsMenuOpen(false);
-                        }}
-                        className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium border transition-all ${
-                          isSelected
-                            ? "border-blue-500 bg-blue-50 text-blue-600 font-semibold"
-                            : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
-                        }`}
-                      >
-                        <span className="flex items-center gap-1.5">
-                          <span className="uppercase text-[10px] font-mono">
-                            {lang.code}
-                          </span>
-                          <span>{t(lang.labelKey)}</span>
-                        </span>
-                        {isSelected && (
-                          <Check className="h-3.5 w-3.5 text-blue-600" />
-                        )}
-                      </button>
-                    );
-                  })}
+                {/* Selector de Idioma Mobile Dropdown */}
+                <div className="pt-3 mt-2 border-t border-gray-100">
+                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 px-1">
+                    {t("language.label")}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setIsMobileLangOpen((prev) => !prev)}
+                    aria-expanded={isMobileLangOpen}
+                    className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50/70 text-sm font-medium text-gray-700 hover:bg-gray-100 transition-all duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Globe className="h-4 w-4 text-gray-500" />
+                      <span>{t(currentLanguage.labelKey)}</span>
+                    </span>
+                    <ChevronDown
+                      className={`h-4 w-4 text-gray-400 transition-transform duration-200 ${
+                        isMobileLangOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  <div
+                    className={`grid transition-all duration-200 ease-in-out ${
+                      isMobileLangOpen
+                        ? "grid-rows-[1fr] opacity-100 mt-2"
+                        : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="rounded-xl border border-gray-100 bg-white shadow-sm py-1 space-y-0.5">
+                        {LANGUAGES.map((lang) => {
+                          const isSelected = locale === lang.code;
+                          return (
+                            <button
+                              key={lang.code}
+                              type="button"
+                              onClick={() => {
+                                handleLanguageChange(lang.code);
+                                setIsMenuOpen(false);
+                              }}
+                              className={`w-full flex items-center justify-between px-3.5 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 active:scale-[0.98] focus:outline-none ${
+                                isSelected
+                                  ? "bg-blue-50 text-blue-600 font-semibold"
+                                  : "text-gray-700 hover:bg-gray-50"
+                              }`}
+                            >
+                              <span>{t(lang.labelKey)}</span>
+                              {isSelected && (
+                                <Check className="h-4 w-4 text-blue-600" />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </nav>
+              </nav>
+            </div>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }
@@ -262,7 +328,7 @@ function NavLink({
   return (
     <Link
       href={href}
-      className={`text-sm font-medium transition-colors duration-200 ${
+      className={`text-sm font-medium whitespace-nowrap transition-colors duration-200 ${
         isActive
           ? "text-blue-600 font-semibold"
           : "text-gray-700 hover:text-blue-600"
@@ -276,11 +342,13 @@ function NavLink({
 function MobileNavLink({
   href,
   pathname,
+  isSelected,
   onClick,
   children,
 }: {
   href: string;
   pathname: string;
+  isSelected?: boolean;
   onClick: () => void;
   children: React.ReactNode;
 }) {
@@ -288,14 +356,19 @@ function MobileNavLink({
   return (
     <Link
       href={href}
-      className={`text-sm font-medium transition-colors duration-200 block py-1.5 ${
-        isActive
-          ? "text-blue-600 font-semibold pl-2 border-l-2 border-blue-600"
-          : "text-gray-700 hover:text-blue-600"
+      className={`text-sm font-medium flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all duration-200 ease-out active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30 ${
+        isSelected
+          ? "bg-blue-100/70 text-blue-700 font-semibold scale-[0.98]"
+          : isActive
+            ? "bg-blue-50/90 text-blue-600 font-semibold"
+            : "text-gray-700 hover:text-blue-600 hover:bg-gray-50"
       }`}
       onClick={onClick}
     >
-      {children}
+      <span>{children}</span>
+      {isActive && (
+        <span className="h-1.5 w-1.5 rounded-full bg-blue-600 shrink-0" />
+      )}
     </Link>
   );
 }

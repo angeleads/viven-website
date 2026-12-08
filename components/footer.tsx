@@ -22,32 +22,35 @@ export default function Footer() {
   return (
     <footer className="bg-gray-900 text-white pt-16 pb-8">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-          <div>
-            <div className="flex items-center">
-              <Link href="/" className="inline-block">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-12">
+          <div className="sm:col-span-2 lg:col-span-1 max-w-md">
+            <div className="flex items-center gap-4 mb-4 flex-wrap">
+              <Link href="/" className="inline-flex items-center shrink-0">
                 <Image
                   src="/logos/viven-logo-white.png"
                   alt="Viven Inmobiliaria"
-                  width={200}
-                  height={100}
-                  className="h-16 w-auto"
+                  width={1024}
+                  height={1024}
+                  className="h-14 sm:h-16 w-auto shrink-0 object-contain"
                 />
               </Link>
-              <Link href="https://www.remax.es/buscador-de-oficinas/barcelona/vilanova-i-la-geltru/todos/remax-viven/" className="inline-block">
+              <Link
+                href="https://www.remax.es/buscador-de-oficinas/barcelona/vilanova-i-la-geltru/todos/remax-viven/"
+                className="inline-flex items-center shrink-0"
+              >
                 <Image
                   src="/logos/logo-viven-remax-white.png"
                   alt="Viven Inmobiliaria"
-                  width={150}
-                  height={50}
-                  className="h-16 w-auto"
+                  width={1080}
+                  height={540}
+                  className="h-14 sm:h-16 w-auto shrink-0 object-contain"
                 />
               </Link>
             </div>
             <p className="text-gray-400 mb-6">
               {t("about")}
             </p>
-            <div className="flex space-x-4">
+            <div className="flex flex-wrap gap-4">
               <SocialLink
                 href="https://www.facebook.com/viveninmobiliaria"
                 icon={<Facebook size={20} />}
@@ -97,30 +100,25 @@ export default function Footer() {
                 mapLink="https://maps.app.goo.gl/dTj7q3wAVyJEZxQk8"
               />
             </ul>
-            <ul className="space-y-1">
-              <div className="flex items-center mb-3 mt-3">
-                <Phone className="text-blue-600 mr-2" />
-
-                <li>
-                  <a
-                    href="tel:+34930267436"
-                    className="text-gray-400 hover:text-white transition-colors"
-                  >
-                    +34 930 267 436
-                  </a>
-                </li>
-              </div>
-              <div className="flex items-center">
-                <MailCheck className="text-blue-600 mr-2" />
-                <li>
-                  <a
-                    href="mailto:hola@viven.es"
-                    className="text-gray-400 hover:text-white transition-colors"
-                  >
-                    hola@viven.es
-                  </a>
-                </li>
-              </div>
+            <ul className="space-y-3 mt-4">
+              <li className="flex items-center gap-2">
+                <Phone className="text-blue-600 shrink-0" size={18} />
+                <a
+                  href="tel:+34930267436"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  +34 930 267 436
+                </a>
+              </li>
+              <li className="flex items-center gap-2">
+                <MailCheck className="text-blue-600 shrink-0" size={18} />
+                <a
+                  href="mailto:hola@viven.es"
+                  className="text-gray-400 hover:text-white transition-colors break-all"
+                >
+                  hola@viven.es
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -158,14 +156,14 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-gray-800 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-500 text-sm mb-4 md:mb-0">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+            <p className="text-gray-500 text-sm">
               &copy; {new Date().getFullYear()} Viven Inmobiliaria. {t("rights")}
             </p>
-            <div className="flex space-x-6">
+            <div className="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-2">
               <Link
                 href="/privacidad"
-                className="text-gray-500 hover:text-white text-sm transition-colors"
+                className="text-gray-500 hover:text-white text-sm transition-colors first-letter:capitalize"
               >
                 {t("privacyPolicy")}
               </Link>
@@ -229,16 +227,14 @@ function FooterMap({
   mapTitle: string;
 }) {
   return (
-    <div>
-      <div className="flex items-center">
-        <MapPin className="text-blue-600 mr-2" />
-        <Link
-          href={mapLink}
-          className="text-gray-400 hover:text-white hover:underline transition-colors"
-        >
-          {mapTitle}
-        </Link>
-      </div>
-    </div>
+    <li className="flex items-center gap-2">
+      <MapPin className="text-blue-600 shrink-0" size={18} />
+      <Link
+        href={mapLink}
+        className="text-gray-400 hover:text-white hover:underline transition-colors"
+      >
+        {mapTitle}
+      </Link>
+    </li>
   );
 }
