@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import { getAuth, type Auth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import { getAnalytics, isSupported } from "firebase/analytics";
 
@@ -17,7 +17,11 @@ const firebaseConfig = {
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 
 // 2. Export core services used across the app
-export const auth = getAuth(app);
+// Avoid throwing auth/invalid-api-key during SSR if env vars are absent at render time
+export const auth: Auth =
+  typeof window !== "undefined" || Boolean(firebaseConfig.apiKey)
+    ? getAuth(app)
+    : ({} as Auth);
 export const db = getFirestore(app);
 
 // 3. Initialize Analytics ONLY on the client-side (browser)

@@ -128,7 +128,7 @@ export default function PropertyCard({ property: rawProperty }: PropertyCardProp
           </p>
 
           {/* Especificaciones dinámicas según Categoría */}
-          <div className="flex justify-between text-gray-700 text-sm border-t border-gray-100 pt-3">
+          <div className="flex flex-wrap justify-between gap-x-3 gap-y-1.5 text-gray-700 text-sm border-t border-gray-100 pt-3">
             {property.category === "commercial" ? (
               <>
                 <div className="flex items-center">

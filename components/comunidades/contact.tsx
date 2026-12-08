@@ -6,11 +6,11 @@ export default async function Contact() {
 
     return (
         <section className="py-10 bg-gradient-to-r from-blue-600  to-blue-800">
-            <div className="container mx-auto px-6 space-y-10 lg:flex lg:flex-row lg:items-center lg:justify-between">
+            <div className="container mx-auto px-6 space-y-10 lg:space-y-0 lg:gap-10 lg:flex lg:flex-row lg:items-center lg:justify-between">
 
                 <div className="flex-1 space-y-5">
                     <div className="bg-white/20 rounded-full py-2 px-5  flex flex-row items-center gap-x-1 w-fit">
-                        <Clock className="text-white" size={16} />
+                        <Clock className="text-white shrink-0" size={16} />
                         <p className="text-white text-sm">{t("badge")}</p>
                     </div>
 
@@ -34,30 +34,24 @@ export default async function Contact() {
                     </div>
                 </div>
 
-                <div className="flex-1 space-y-3">
-                    <div className="flex items-center gap-x-4">
-                        <div className="bg-white/20 rounded-xl p-6 flex-1 text-center border border-white/30">
-                            <p className="text-white">{t("issues.0")}</p>
-                        </div>
-                        <div className="bg-white/20 rounded-xl p-6 flex-1 text-center border border-white/30">
-                            <p className="text-white">{t("issues.1")}</p>
-                        </div>
+                <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                    <div className="bg-white/20 rounded-xl p-4 sm:p-6 text-center border border-white/30">
+                        <p className="text-white">{t("issues.0")}</p>
                     </div>
-                    <div className="flex items-center gap-x-4">
-                        <div className="bg-white/20 rounded-xl p-6 flex-1 text-center border border-white/30">
-                            <p className="text-white">{t("issues.2")}</p>
-                        </div>
-                        <div className="bg-white/20 rounded-xl p-6 flex-1 text-center border border-white/30">
-                            <p className="text-white">{t("issues.3")}</p>
-                        </div>
+                    <div className="bg-white/20 rounded-xl p-4 sm:p-6 text-center border border-white/30">
+                        <p className="text-white">{t("issues.1")}</p>
                     </div>
-                    <div className="flex items-center gap-x-4">
-                        <div className="bg-white/20 rounded-xl p-6 flex-1 text-center border border-white/30">
-                            <p className="text-white">{t("issues.4")}</p>
-                        </div>
-                        <div className="bg-white/20 rounded-xl p-6 flex-1 text-center border border-white/30">
-                            <p className="text-white">{t("issues.5")}</p>
-                        </div>
+                    <div className="bg-white/20 rounded-xl p-4 sm:p-6 text-center border border-white/30">
+                        <p className="text-white">{t("issues.2")}</p>
+                    </div>
+                    <div className="bg-white/20 rounded-xl p-4 sm:p-6 text-center border border-white/30">
+                        <p className="text-white">{t("issues.3")}</p>
+                    </div>
+                    <div className="bg-white/20 rounded-xl p-4 sm:p-6 text-center border border-white/30">
+                        <p className="text-white">{t("issues.4")}</p>
+                    </div>
+                    <div className="bg-white/20 rounded-xl p-4 sm:p-6 text-center border border-white/30">
+                        <p className="text-white">{t("issues.5")}</p>
                     </div>
                 </div>
 

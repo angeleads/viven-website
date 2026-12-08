@@ -121,16 +121,16 @@ function ServiceCard({ category }: ServiceCardProps) {
       className={`group relative flex flex-col justify-between ${colors.bg} rounded-2xl p-6 border ${colors.border} transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 cursor-pointer`}
     >
       <div>
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center">
-            <div className={`p-3 rounded-xl ${colors.icon} mr-4 transition-transform duration-300 group-hover:scale-110`}>
+        <div className="flex items-center justify-between gap-3 mb-6">
+          <div className="flex items-center min-w-0">
+            <div className={`p-3 rounded-xl ${colors.icon} mr-4 shrink-0 transition-transform duration-300 group-hover:scale-110`}>
               {category.icon}
             </div>
             <h3 className={`text-xl font-bold ${colors.title}`}>{category.title}</h3>
           </div>
 
           {/* Redirect indicator icon */}
-          <div className={`p-2 rounded-full ${colors.arrow} transition-all duration-300 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shadow-sm`}>
+          <div className={`p-2 rounded-full ${colors.arrow} shrink-0 transition-all duration-300 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shadow-sm`}>
             <ArrowUpRight className="h-5 w-5" />
           </div>
         </div>
@@ -138,7 +138,7 @@ function ServiceCard({ category }: ServiceCardProps) {
         <ul className="space-y-3">
           {category.services.map((service, index) => (
             <li key={index} className="flex items-center">
-              <div className={`h-1.5 w-1.5 rounded-full ${colors.icon} mr-3`}></div>
+              <div className={`h-1.5 w-1.5 rounded-full ${colors.icon} mr-3 shrink-0`}></div>
               <span className="text-gray-700 font-medium">{service}</span>
             </li>
           ))}

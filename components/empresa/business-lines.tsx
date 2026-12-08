@@ -19,7 +19,7 @@ export default async function BusinessLines() {
           {/* REMAX VIVEN */}
           <div className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 shadow-lg border border-blue-100">
             <div className="flex items-center mb-6">
-              <div className="bg-blue-600 p-3 rounded-xl mr-4">
+              <div className="bg-blue-600 p-3 rounded-xl mr-4 shrink-0">
                 <Home className="h-8 w-8 text-white" />
               </div>
               <h3 className="text-2xl font-bold text-blue-600">{t("remax.title")}</h3>
@@ -31,7 +31,7 @@ export default async function BusinessLines() {
 
             <div className="space-y-4">
               <div className="flex items-start">
-                <div className="bg-blue-100 p-2 rounded-full mr-3 mt-1">
+                <div className="bg-blue-100 p-2 rounded-full mr-3 mt-1 shrink-0">
                   <Users className="h-4 w-4 text-blue-600" />
                 </div>
                 <div>
@@ -43,7 +43,7 @@ export default async function BusinessLines() {
               </div>
 
               <div className="flex items-start">
-                <div className="bg-blue-100 p-2 rounded-full mr-3 mt-1">
+                <div className="bg-blue-100 p-2 rounded-full mr-3 mt-1 shrink-0">
                   <Award className="h-4 w-4 text-blue-600" />
                 </div>
                 <div>
@@ -80,7 +80,7 @@ export default async function BusinessLines() {
           {/* VIVEN +Plus */}
           <div className="bg-gradient-to-br from-red-50 to-white rounded-2xl p-8 shadow-lg border border-red-100">
             <div className="flex items-center mb-6">
-              <div className="bg-red-600 p-3 rounded-xl mr-4">
+              <div className="bg-red-600 p-3 rounded-xl mr-4 shrink-0">
                 <Building2 className="h-8 w-8 text-white" />
               </div>
               <h3 className="text-2xl font-bold text-red-600">{t("plus.title")}</h3>
@@ -92,7 +92,7 @@ export default async function BusinessLines() {
 
             <div className="space-y-4">
               <div className="flex items-start">
-                <div className="bg-red-100 p-2 rounded-full mr-3 mt-1">
+                <div className="bg-red-100 p-2 rounded-full mr-3 mt-1 shrink-0">
                   <Shield className="h-4 w-4 text-red-600" />
                 </div>
                 <div>
@@ -104,7 +104,7 @@ export default async function BusinessLines() {
               </div>
 
               <div className="flex items-start">
-                <div className="bg-red-100 p-2 rounded-full mr-3 mt-1">
+                <div className="bg-red-100 p-2 rounded-full mr-3 mt-1 shrink-0">
                   <Lightbulb className="h-4 w-4 text-red-600" />
                 </div>
                 <div>

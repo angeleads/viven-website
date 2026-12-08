@@ -42,11 +42,11 @@ export default function ProfilePreviewCard({
               "V"
             )}
           </div>
-          <div>
+          <div className="min-w-0">
             <h4 className="text-lg font-extrabold text-slate-900">
               {fullName || 'Tu Nombre'}
             </h4>
-            <p className="text-xs text-slate-400">{email}</p>
+            <p className="text-xs text-slate-400 truncate">{email}</p>
           </div>
         </div>
 

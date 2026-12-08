@@ -45,7 +45,7 @@ export default function HobbySelector({
       <div className="flex gap-2">
         <input
           type="text"
-          className="flex-1 p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition"
+          className="flex-1 min-w-0 p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition"
           placeholder="Escribe una afición y pulsa Enter..."
           value={customInput}
           onChange={(e) => setCustomInput(e.target.value)}
@@ -59,7 +59,7 @@ export default function HobbySelector({
               setCustomInput('');
             }
           }}
-          className="px-4 py-3 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl text-xs transition"
+          className="shrink-0 px-4 py-3 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl text-xs transition"
         >
           Añadir
         </button>

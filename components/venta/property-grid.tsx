@@ -89,7 +89,7 @@ export default function PropertyGrid({ properties }: PropertyGridProps) {
             </p>
           </div>
 
-          <div className="flex items-center space-x-4 w-full sm:w-auto justify-between sm:justify-end">
+          <div className="flex items-center gap-2 sm:gap-4 w-full sm:w-auto justify-between sm:justify-end">
             <label className="text-gray-700 font-medium whitespace-nowrap">
               {t("sort.label")}
             </label>
@@ -97,7 +97,7 @@ export default function PropertyGrid({ properties }: PropertyGridProps) {
             <select
               value={sortBy}
               onChange={(e) => handleSortChange(e.target.value as SortOption)}
-              className="p-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white text-gray-900 cursor-pointer"
+              className="p-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white text-gray-900 cursor-pointer min-w-0 flex-1 sm:flex-initial max-w-full text-sm"
             >
               <option value="newest">{t("sort.options.newest")}</option>
               <option value="priceAsc">{t("sort.options.priceAsc")}</option>
@@ -127,7 +127,7 @@ export default function PropertyGrid({ properties }: PropertyGridProps) {
 
             {/* Paginación */}
             {totalPages > 1 && (
-              <div className="flex justify-center items-center mt-12 gap-2">
+              <div className="flex flex-wrap justify-center items-center mt-12 gap-2">
                 <button
                   onClick={() => handlePageChange(currentPage - 1)}
                   disabled={currentPage === 1}
@@ -141,7 +141,7 @@ export default function PropertyGrid({ properties }: PropertyGridProps) {
                   <button
                     key={page}
                     onClick={() => handlePageChange(page)}
-                    className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
+                    className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-sm font-medium transition-colors ${
                       currentPage === page
                         ? "bg-blue-600 text-white"
                         : "border border-gray-300 text-gray-700 hover:bg-gray-100"

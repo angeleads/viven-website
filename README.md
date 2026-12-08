@@ -99,7 +99,7 @@ Para que el envío del **Magic Link** funcione en `/admin` y al crear usuarios d
                  <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 32px 0;">
                    <tr>
                      <td align="left" bgcolor="#111827">
-                       <a href="{{magic_link}}" target="_blank" style="display:inline-block;padding:14px 28px;background-color:#111827;color:#ffffff;font-size:13px;font-weight:600;letter-spacing:0.5px;text-decoration:none;text-transform:uppercase;">
+                       <a href="{{{magic_link}}}" target="_blank" style="display:inline-block;padding:14px 28px;background-color:#111827;color:#ffffff;font-size:13px;font-weight:600;letter-spacing:0.5px;text-decoration:none;text-transform:uppercase;">
                          Acceder al panel
                        </a>
                      </td>
@@ -118,7 +118,7 @@ Para que el envío del **Magic Link** funcione en `/admin` y al crear usuarios d
                          Si tienes problemas con el botón, copia y pega la siguiente dirección en tu navegador:
                        </p>
                        <p style="margin:0;font-size:12px;line-height:1.5;word-break:break-all;color:#4b5563;">
-                         {{magic_link}}
+                         {{{magic_link}}}
                        </p>
                      </td>
                    </tr>

@@ -343,15 +343,15 @@ export default function PropertyDetailPage({
             </div>
 
             {/* Ficha técnica rápida adaptada a categoría */}
-            <div className="grid grid-cols-3 gap-4 bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
               {property.category === "commercial" ? (
                 <>
-                  <div className="flex flex-col items-center py-2 border-r border-gray-100">
+                  <div className="flex flex-col items-center py-2 border-b sm:border-b-0 sm:border-r border-gray-100 pb-3 sm:pb-0">
                     <Bath size={24} className="text-blue-600 mb-2" />
                     <span className="text-sm text-gray-500 font-medium">{t("specs.toilets") || "Aseos"}</span>
                     <span className="text-lg font-bold text-gray-900 mt-0.5">{property.toilets || property.baths || 1}</span>
                   </div>
-                  <div className="flex flex-col items-center py-2 border-r border-gray-100">
+                  <div className="flex flex-col items-center py-2 border-b sm:border-b-0 sm:border-r border-gray-100 pb-3 sm:pb-0">
                     <Maximize size={24} className="text-blue-600 mb-2" />
                     <span className="text-sm text-gray-500 font-medium">{t("quickSpecs.area")}</span>
                     <span className="text-lg font-bold text-gray-900 mt-0.5">{property.area} m²</span>
@@ -364,12 +364,12 @@ export default function PropertyDetailPage({
                 </>
               ) : property.category === "land" ? (
                 <>
-                  <div className="flex flex-col items-center py-2 border-r border-gray-100">
+                  <div className="flex flex-col items-center py-2 border-b sm:border-b-0 sm:border-r border-gray-100 pb-3 sm:pb-0">
                     <Maximize size={24} className="text-blue-600 mb-2" />
                     <span className="text-sm text-gray-500 font-medium">{t("specs.plotArea") || "Parcela"}</span>
                     <span className="text-lg font-bold text-gray-900 mt-0.5">{property.plotArea || property.area} m²</span>
                   </div>
-                  <div className="flex flex-col items-center py-2 border-r border-gray-100">
+                  <div className="flex flex-col items-center py-2 border-b sm:border-b-0 sm:border-r border-gray-100 pb-3 sm:pb-0">
                     <Building size={24} className="text-blue-600 mb-2" />
                     <span className="text-sm text-gray-500 font-medium">{t("specs.propertyType")}</span>
                     <span className="text-sm font-bold text-gray-900 mt-1">{property.propertyType}</span>
@@ -382,12 +382,12 @@ export default function PropertyDetailPage({
                 </>
               ) : (
                 <>
-                  <div className="flex flex-col items-center py-2 border-r border-gray-100">
+                  <div className="flex flex-col items-center py-2 border-b sm:border-b-0 sm:border-r border-gray-100 pb-3 sm:pb-0">
                     <Bed size={24} className="text-blue-600 mb-2" />
                     <span className="text-sm text-gray-500 font-medium">{t("quickSpecs.bedrooms")}</span>
                     <span className="text-lg font-bold text-gray-900 mt-0.5">{property.beds}</span>
                   </div>
-                  <div className="flex flex-col items-center py-2 border-r border-gray-100">
+                  <div className="flex flex-col items-center py-2 border-b sm:border-b-0 sm:border-r border-gray-100 pb-3 sm:pb-0">
                     <Bath size={24} className="text-blue-600 mb-2" />
                     <span className="text-sm text-gray-500 font-medium">{t("quickSpecs.bathrooms")}</span>
                     <span className="text-lg font-bold text-gray-900 mt-0.5">{property.baths}</span>
@@ -402,7 +402,7 @@ export default function PropertyDetailPage({
             </div>
 
             {/* Descripción */}
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+            <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-gray-100">
               <h3 className="text-xl font-bold text-gray-900 flex items-center mb-4">
                 <FileText size={20} className="text-blue-600 mr-2" />
                 {t("sections.propertyDescription")}
@@ -413,7 +413,7 @@ export default function PropertyDetailPage({
             </div>
 
             {/* Especificaciones */}
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+            <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-gray-100">
               <h3 className="text-xl font-bold text-gray-900 flex items-center mb-6">
                 <Building size={20} className="text-blue-600 mr-2" />
                 {t("sections.featuresAndQualities")}
@@ -442,7 +442,7 @@ export default function PropertyDetailPage({
 
             {/* Equipamiento */}
             {checklistItems.length > 0 && (
-              <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+              <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-gray-100">
                 <h3 className="text-xl font-bold text-gray-900 flex items-center mb-6">
                   <ShieldCheck size={20} className="text-blue-600 mr-2" />
                   {t("sections.equipmentAndServices")}
@@ -464,7 +464,7 @@ export default function PropertyDetailPage({
             )}
 
             {/* Sección de Ubicación y Mapa */}
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+            <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-gray-100">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
                   <h3 className="text-xl font-bold text-gray-900 flex items-center">

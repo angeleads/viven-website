@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useLocale } from "next-intl";
 import emailjs from "@emailjs/browser";
 import {
   collection,
@@ -57,6 +58,7 @@ export default function DirectorPanel({
   currentAdmin,
   onImpersonate,
 }: DirectorPanelProps) {
+  const locale = useLocale();
   const [activeTab, setActiveTab] = useState<AdminTab>("team");
 
   // --- Estado Equipo & Permisos ---
@@ -232,7 +234,7 @@ export default function DirectorPanel({
         magicTokenExpiresAt: expiresAt,
       });
 
-      const magicLinkUrl = `${window.location.origin}/admin?magic_token=${encodeURIComponent(
+      const magicLinkUrl = `${window.location.origin}/${locale}/admin?magic_token=${encodeURIComponent(
         token
       )}&uid=${encodeURIComponent(emp.uid)}`;
 
@@ -886,7 +888,7 @@ export default function DirectorPanel({
                         usuarios
                       </span>
 
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <button
                           type="button"
                           disabled={employeePage <= 1}
@@ -938,11 +940,11 @@ export default function DirectorPanel({
           {/* Modal: Crear Nuevo Usuario con Correo para acceso al BO */}
           {showNewUserModal && (
             <div
-              className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center"
+              className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4"
               onClick={() => setShowNewUserModal(false)}
             >
               <div
-                className="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 border border-slate-200 shadow-2xl space-y-5"
+                className="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 border border-slate-200 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -1016,7 +1018,7 @@ export default function DirectorPanel({
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
                       <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">
                         Departamento
@@ -1332,7 +1334,7 @@ export default function DirectorPanel({
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-[11px] font-bold uppercase text-slate-600 mb-1">
                         Orden Web
@@ -1386,7 +1388,7 @@ export default function DirectorPanel({
                   />
                 </div>
 
-                <div className="flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
                   {editingEmployee.uid !== currentAdmin.uid ? (
                     <button
                       type="button"
@@ -1517,7 +1519,7 @@ export default function DirectorPanel({
                       <p className="text-xs text-slate-500 line-clamp-1">
                         {lead.message}
                       </p>
-                      <div className="flex items-center gap-3 text-[11px] text-slate-400">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400">
                         <span>{lead.email}</span>
                         {lead.phone && <span>· {lead.phone}</span>}
                         {lead.service && <span>· Servicio: {lead.service}</span>}
@@ -1563,21 +1565,21 @@ export default function DirectorPanel({
                     <div className="space-y-2 text-xs">
                       <a
                         href={`mailto:${selectedLead.email}`}
-                        className="flex items-center gap-2 text-blue-600 font-medium hover:underline"
+                        className="flex items-center gap-2 text-blue-600 font-medium hover:underline break-all"
                       >
-                        <Mail size={14} /> {selectedLead.email}
+                        <Mail size={14} className="shrink-0" /> {selectedLead.email}
                       </a>
                       {selectedLead.phone && (
                         <a
                           href={`tel:${selectedLead.phone}`}
                           className="flex items-center gap-2 text-slate-700 font-medium hover:underline"
                         >
-                          <Phone size={14} /> {selectedLead.phone}
+                          <Phone size={14} className="shrink-0" /> {selectedLead.phone}
                         </a>
                       )}
                       {selectedLead.propertyRef && (
                         <div className="flex items-center gap-2 text-slate-700 font-semibold pt-1">
-                          <Building2 size={14} className="text-blue-600" />
+                          <Building2 size={14} className="text-blue-600 shrink-0" />
                           <span>
                             Inmueble Ref: {selectedLead.propertyRef}{" "}
                             {selectedLead.propertyTitle
@@ -1675,7 +1677,7 @@ export default function DirectorPanel({
               <form
                 onSubmit={handleCreateManualLead}
                 onClick={(e) => e.stopPropagation()}
-                className="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl border border-slate-200"
+                className="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl border border-slate-200 max-h-[90vh] overflow-y-auto"
               >
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-base text-slate-900">
@@ -1710,7 +1712,7 @@ export default function DirectorPanel({
                   }
                   className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs"
                 />
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
                     type="tel"
                     placeholder="Teléfono"

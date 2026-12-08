@@ -8,7 +8,7 @@ export default async function InvestmentSection() {
     <section id="inversiones" className="py-20 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-red-50 opacity-50"></div>
       <div className="container mx-auto px-6 relative">
-        <h2 className="text-5xl font-bold text-center mb-20 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-red-600">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-10 md:mb-20 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-red-600">
           {t("title")}
         </h2>
 
@@ -23,7 +23,7 @@ export default async function InvestmentSection() {
               </p>
               <div className="grid gap-6">
                 <div className="flex items-center space-x-4 p-4 bg-blue-50 rounded-2xl hover:bg-blue-100 transition-colors">
-                  <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white">
+                  <div className="w-12 h-12 shrink-0 bg-blue-600 rounded-xl flex items-center justify-center text-white">
                     <Landmark className="h-10 w-10" />
                   </div>
                   <div>
@@ -34,7 +34,7 @@ export default async function InvestmentSection() {
                   </div>
                 </div>
                 <div className="flex items-center space-x-4 p-4 bg-red-50 rounded-2xl hover:bg-red-100 transition-colors">
-                  <div className="w-12 h-12 bg-red-600 rounded-xl flex items-center justify-center text-white">
+                  <div className="w-12 h-12 shrink-0 bg-red-600 rounded-xl flex items-center justify-center text-white">
                     <ChartColumnBig className="h-10 w-10" />
                   </div>
                   <div>
@@ -47,7 +47,7 @@ export default async function InvestmentSection() {
                   </div>
                 </div>
                 <div className="flex items-center space-x-4 p-4 bg-blue-50 rounded-2xl hover:bg-blue-100 transition-colors">
-                  <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white">
+                  <div className="w-12 h-12 shrink-0 bg-blue-600 rounded-xl flex items-center justify-center text-white">
                     <Home className="h-10 w-10" />
                   </div>
                   <div>
@@ -67,7 +67,7 @@ export default async function InvestmentSection() {
             <img
               src="/pictures/comunidad.jpg"
               alt={t("imageAlt")}
-              className="relative rounded-3xl shadow-2xl w-full h-[600px] object-cover"
+              className="relative rounded-3xl shadow-2xl w-full h-72 sm:h-96 lg:h-[600px] object-cover"
             />
           </div>
         </div>

@@ -48,14 +48,14 @@ export default function Pagination({ currentPage, totalPages }: PaginationProps)
     <div className="py-12 bg-white">
       <div className="container mx-auto px-4">
         <div className="flex justify-center">
-          <nav className="flex items-center space-x-1">
+          <nav className="flex flex-wrap items-center justify-center gap-1">
             <PaginationButton href={`/propiedades?page=${currentPage - 1}`} disabled={currentPage === 1}>
               <ChevronLeft size={18} />
             </PaginationButton>
 
             {pageNumbers.map((page, index) =>
               page === "..." ? (
-                <span key={`ellipsis-${index}`} className="px-3 py-2 text-gray-500">
+                <span key={`ellipsis-${index}`} className="px-1.5 sm:px-3 py-2 text-gray-500">
                   ...
                 </span>
               ) : (
@@ -83,7 +83,7 @@ interface PaginationButtonProps {
 }
 
 function PaginationButton({ href, active = false, disabled = false, children }: PaginationButtonProps) {
-  const baseClasses = "flex items-center justify-center w-10 h-10 rounded-md transition-colors"
+  const baseClasses = "flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 text-sm rounded-md transition-colors"
 
   if (disabled) {
     return <span className={`${baseClasses} text-gray-400 bg-gray-100 cursor-not-allowed`}>{children}</span>

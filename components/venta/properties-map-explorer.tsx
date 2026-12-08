@@ -402,7 +402,7 @@ export default function PropertiesMapExplorer({ properties }: PropertiesMapExplo
   };
 
   return (
-    <section className="my-16 bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-gray-100 overflow-hidden">
+    <section className="my-16 bg-white rounded-3xl p-4 sm:p-10 shadow-sm border border-gray-100 overflow-hidden">
       {/* Cabecera del Mapa */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
@@ -465,8 +465,8 @@ export default function PropertiesMapExplorer({ properties }: PropertiesMapExplo
 
         {/* Tarjeta flotante de previsualización al pulsar un marcador */}
         {selectedProperty && (
-          <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-sm z-[1000] animate-in fade-in slide-in-from-bottom-4 duration-300">
-            <div className="bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-2xl border border-gray-200 flex flex-col relative">
+          <div className="absolute bottom-2 left-2 right-2 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-sm z-[1000] animate-in fade-in slide-in-from-bottom-4 duration-300">
+            <div className="bg-white/95 backdrop-blur-md p-3 sm:p-4 rounded-2xl shadow-2xl border border-gray-200 flex flex-col relative">
               <button
                 onClick={() => setSelectedProperty(null)}
                 className="absolute top-3 right-3 p-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 transition-colors z-10"
@@ -475,8 +475,8 @@ export default function PropertiesMapExplorer({ properties }: PropertiesMapExplo
                 <X size={16} />
               </button>
 
-              <div className="flex gap-4 items-start">
-                <div className="relative w-24 h-24 rounded-xl overflow-hidden bg-gray-100 shrink-0 border border-gray-200">
+              <div className="flex gap-3 sm:gap-4 items-start">
+                <div className="relative w-16 h-16 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-gray-100 shrink-0 border border-gray-200">
                   <Image
                     src={
                       selectedProperty.images?.[0] ||
@@ -511,7 +511,7 @@ export default function PropertiesMapExplorer({ properties }: PropertiesMapExplo
                       : `${selectedProperty.price || "Consulte"}`}
                   </div>
 
-                  <div className="flex items-center gap-3 text-gray-500 text-[11px] mt-2">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-gray-500 text-[11px] mt-2">
                     {selectedProperty.beds > 0 && (
                       <span className="flex items-center gap-1">
                         <Bed size={12} /> {selectedProperty.beds}

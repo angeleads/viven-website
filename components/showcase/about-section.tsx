@@ -3,7 +3,7 @@ import { CheckCircle } from "lucide-react"
 
 export default function AboutSection() {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-white overflow-x-hidden">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="relative">
@@ -16,8 +16,8 @@ export default function AboutSection() {
                 className="w-full h-auto"
               />
             </div>
-            <div className="absolute top-0 left-0 w-full h-full bg-blue-600 rounded-xl transform -translate-x-6 -translate-y-6 -z-10"></div>
-            <div className="absolute bottom-0 right-0 w-full h-full bg-red-500 rounded-xl transform translate-x-6 translate-y-6 -z-20"></div>
+            <div className="absolute top-0 left-0 w-full h-full bg-blue-600 rounded-xl transform -translate-x-3 -translate-y-3 sm:-translate-x-6 sm:-translate-y-6 -z-10"></div>
+            <div className="absolute bottom-0 right-0 w-full h-full bg-red-500 rounded-xl transform translate-x-3 translate-y-3 sm:translate-x-6 sm:translate-y-6 -z-20"></div>
           </div>
 
           <div>
@@ -35,13 +35,13 @@ export default function AboutSection() {
               <FeatureItem text="Transparencia y confianza en cada paso" />
             </div>
 
-            <div className="grid grid-cols-2 gap-6 text-center">
-              <div className="bg-white p-6 rounded-xl shadow-sm">
-                <p className="text-4xl font-bold text-blue-600 mb-2">+1500</p>
+            <div className="grid grid-cols-2 gap-3 sm:gap-6 text-center">
+              <div className="bg-white p-4 sm:p-6 rounded-xl shadow-sm">
+                <p className="text-2xl sm:text-4xl font-bold text-blue-600 mb-2">+1500</p>
                 <p className="text-gray-600">Propiedades vendidas</p>
               </div>
-              <div className="bg-white p-6 rounded-xl shadow-sm">
-                <p className="text-4xl font-bold text-blue-600 mb-2">+3000</p>
+              <div className="bg-white p-4 sm:p-6 rounded-xl shadow-sm">
+                <p className="text-2xl sm:text-4xl font-bold text-blue-600 mb-2">+3000</p>
                 <p className="text-gray-600">Clientes satisfechos</p>
               </div>
             </div>

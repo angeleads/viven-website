@@ -59,8 +59,8 @@ export default function RemaxStatsSection() {
         {/* Europe Stats */}
         <div className={`${activeTab === "europe" ? "block" : "hidden"}`}>
           <div className="flex justify-center items-center">
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-              <div className="grid grid-cols-2 gap-8">
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl w-full max-w-xl p-5 sm:p-8 border border-white/20">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
                 <StatItem
                   icon={<Users className="h-8 w-8 text-red-500" />}
                   value="+33.000"
@@ -105,8 +105,8 @@ export default function RemaxStatsSection() {
         {/* Global Stats */}
         <div className={`${activeTab === "global" ? "block" : "hidden"}`}>
           <div className="flex justify-center items-center">
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-              <div className="grid grid-cols-2 gap-14">
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl w-full max-w-xl p-5 sm:p-8 border border-white/20">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-14">
                 <StatItem
                   icon={<Home className="h-8 w-8 text-red-500" />}
                   value="663.410"
@@ -169,7 +169,7 @@ function StatItem({ icon, value, label, color }: StatItemProps) {
   return (
     <div className="flex flex-col items-center text-center">
       <div className="mb-3">{icon}</div>
-      <div className={`text-2xl md:text-3xl font-bold mb-1 ${color}`}>{value}</div>
+      <div className={`text-xl sm:text-2xl md:text-3xl font-bold mb-1 ${color}`}>{value}</div>
       <div className="text-sm text-white/80">{label}</div>
     </div>
   )

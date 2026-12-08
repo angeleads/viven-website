@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { useRouter } from '@/i18n/navigation';
 import Image from 'next/image';
 import emailjs from '@emailjs/browser';
 import { signInWithEmailAndPassword } from 'firebase/auth';
@@ -18,16 +18,18 @@ export default function AdminAuthPage() {
   const [magicLinkSent, setMagicLinkSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [verifyingToken, setVerifyingToken] = useState(false);
+  const hasVerifiedRef = useRef(false);
   const router = useRouter();
 
   // Verificar si el usuario viene desde un Magic Link en la URL (?magic_token=...&uid=...)
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || hasVerifiedRef.current) return;
     const params = new URLSearchParams(window.location.search);
     const magicToken = params.get('magic_token');
-    const uid = params.get('uid');
+    const uid = params.get('uid') || params.get('amp;uid');
 
     if (!magicToken || !uid) return;
+    hasVerifiedRef.current = true;
 
     const verifyMagicLink = async () => {
       setVerifyingToken(true);
@@ -70,7 +72,7 @@ export default function AdminAuthPage() {
           })
         );
 
-        router.push('/admin/dashboard');
+        router.replace('/admin/dashboard');
       } catch (err: any) {
         setError(err.message || 'No se pudo verificar el enlace mágico de acceso.');
         setVerifyingToken(false);
@@ -193,7 +195,7 @@ export default function AdminAuthPage() {
           })
         );
 
-        router.push('/admin/dashboard');
+        router.replace('/admin/dashboard');
       }
     } catch (err: any) {
       if (
@@ -248,16 +250,16 @@ export default function AdminAuthPage() {
 
       {/* Columna Derecha: Formulario de Acceso */}
       <div className="w-full lg:w-1/2 flex items-center justify-center p-6 md:p-12">
-        <div className="max-w-md w-full bg-white rounded-3xl p-8 md:p-10 shadow-xl border border-slate-100">
+        <div className="max-w-md w-full bg-white rounded-3xl p-5 sm:p-8 md:p-10 shadow-xl border border-slate-100">
           {/* Header Marca */}
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-8">
             <div className="flex items-center gap-1.5">
               <Image
                 src="/logos/logo-viven-remax-black-blue.png"
                 alt="Viven Inmobiliaria"
                 width={100}
                 height={30}
-                className="h-12 w-auto"
+                className="h-10 sm:h-12 w-auto shrink-0 object-contain"
               />
             </div>
             <span className="px-3 py-1 bg-blue-50 text-blue-700 font-semibold text-xs rounded-full border border-blue-100">

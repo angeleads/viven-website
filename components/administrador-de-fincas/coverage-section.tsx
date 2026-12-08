@@ -44,7 +44,7 @@ export default function CoverageSection() {
           url: "https://www.viven.es/seccion/administrador-de-fincas-en-sitges/873684356649ed1cb079010b7d62ada4/es/",
         },
         {
-          name: "Vilanova i La Geltrú",
+          name: "Vilanova i la Geltrú",
           url: "https://www.viven.es/seccion/administrador-de-fincas-en-vilanova-i-la-geltru/c03626d34885dbc967fb1f7553cbdb16/es/",
         },
       ],
@@ -73,7 +73,7 @@ export default function CoverageSection() {
     },
     {
       id: "alt-penedes",
-      name: "El Alt Penedès",
+      name: "L'Alt Penedès",
       locations: [
         {
           name: "Vilafranca del Penedès",
@@ -102,13 +102,13 @@ export default function CoverageSection() {
   return (
     <section className="py-20 bg-white">
       <div className="container mx-auto px-6">
-        <h2 className="text-5xl font-bold text-center mb-20 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-red-600">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-10 md:mb-20 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-red-600">
           Nuestra Cobertura
         </h2>
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Interactive Region Selector */}
-          <div className="bg-white rounded-3xl shadow-2xl p-8">
+          <div className="bg-white rounded-3xl shadow-2xl p-4 sm:p-8">
             <div className="space-y-8">
               {regions.map((region) => (
                 <div key={region.id} className={`region-card group ${activeRegion === region.id ? "active" : ""}`}>
@@ -127,7 +127,7 @@ export default function CoverageSection() {
                     </div>
                   </div>
                   <div
-                    className={`region-content mt-4 grid grid-cols-2 md:grid-cols-3 gap-4 p-4 ${
+                    className={`region-content mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 p-2 sm:p-4 ${
                       activeRegion === region.id ? "" : "hidden"
                     }`}
                   >

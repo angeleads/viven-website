@@ -73,7 +73,7 @@
     "services": {
       "eyebrow": "Serveis",
       "title": "Una nova manera d'administrar la teva comunitat",
-      "description": "Entenem les comunitats com petites empreses que mereixen un enfocament proactiu, proper, eficient i transparent.",
+      "description": "Entenem les comunitats com a petites empreses que mereixen un enfocament proactiu, proper, eficient i transparent.",
       "cards": {
         "communityManagement": {
           "title": "Gestió de comunitats",
@@ -154,7 +154,7 @@
         "Gestionar incidències",
         "Consultar les darreres actes",
         "Comprovar rebuts",
-        "Verificar derrames",
+        "Verificar quotes extraordinàries",
         "Saldo bancari",
         "Aprovar pagaments (President)"
       ]
@@ -239,7 +239,7 @@
   },
   "showcase": {
     "hero": {
-      "badge": "Agència immobiliària de referència a Vilanova i la Geltrú i Garraf",
+      "badge": "Agència immobiliària de referència a Vilanova i la Geltrú i al Garraf",
       "titleStart": "Troba la propietat dels teus somnis amb",
       "titleHighlight": "Viven Immobiliària",
       "description": "T'acompanyem a cada pas amb un servei exclusiu i personalitzat al Garraf. Troba la teva nova llar o ven el teu immoble al millor preu del mercat.",
@@ -428,10 +428,10 @@
     },
     "businessLines": {
       "title": "Les nostres línies de negoci",
-      "description": "Viven està formada per dues grans vessants que ofereixen serveis especialitzats amb els estàndards més alts de qualitat i professionalitat.",
+      "description": "Viven està formada per dos grans vessants que ofereixen serveis especialitzats amb els estàndards més alts de qualitat i professionalitat.",
       "remax": {
         "title": "RE/MAX VIVEN",
-        "description": "Té per objectiu la comercialització de tota mena de béns immobles. Cada client propietari és assignat a un Agent Associat de REMAX VIVEN, que està capacitat per desenvolupar amb total garantia l'acció que el client li hagi encomanat.",
+        "description": "Té per objectiu la comercialització de tota mena de béns immobles. Cada client propietari és assignat a un Agent Associat de RE/MAX VIVEN, que està capacitat per desenvolupar amb total garantia l'acció que el client li hagi encomanat.",
         "features": {
           "personalAttention": {
             "title": "Atenció personalitzada",
@@ -439,14 +439,14 @@
           },
           "globalExperience": {
             "title": "Experiència global",
-            "description": "El 2025, unim la presència territorial de VIVEN amb l'experiència i la potència de la marca REMAX, Nº1 al MÓN en vendes."
+            "description": "El 2025, unim la presència territorial de VIVEN amb l'experiència i la potència de la marca RE/MAX, núm. 1 al MÓN en vendes."
           }
         },
         "cta": "Veure estadístiques RE/MAX"
       },
       "plus": {
         "title": "VIVEN +Plus",
-        "description": "Som facilitadors en l'assessorament i la gestió dels Actius Patrimonials dels nostres clients. Entenem les Comunitats de Propietaris com petites empreses que cal gestionar amb un enfocament proactiu, proper, eficient i transparent.",
+        "description": "Som facilitadors en l'assessorament i la gestió dels Actius Patrimonials dels nostres clients. Entenem les Comunitats de Propietaris com a petites empreses que cal gestionar amb un enfocament proactiu, proper, eficient i transparent.",
         "features": {
           "transparentManagement": {
             "title": "Gestió transparent",
@@ -464,8 +464,8 @@
       "badge": "VIVEN +Plus",
       "title": "Administració de comunitats de propietaris",
       "description": "Una nova manera d'administrar la teva comunitat amb un enfocament proactiu, proper, eficient i transparent.",
-      "subtitle": "Entenem les comunitats de propietaris com petites empreses",
-      "body": "Vosaltres sou els propietaris del patrimoni; nosaltres gestionem el teu patrimoni amb la professionalitat i legalitat que ens caracteritza, i vetllem pel manteniment o increment de la seva valorització.",
+      "subtitle": "Entenem les comunitats de propietaris com a petites empreses",
+      "body": "Vosaltres sou els propietaris del patrimoni; nosaltres gestionem el vostre patrimoni amb la professionalitat i legalitat que ens caracteritza, i vetllem pel manteniment o increment de la seva valorització.",
       "features": {
         "legalAdvice": {
           "title": "Assessorament legal",
@@ -536,7 +536,7 @@
         },
         "yuri": {
           "position": "Agent associat",
-          "description": "Calafell - Vendrell - Baix Penedès"
+          "description": "Calafell - El Vendrell - Baix Penedès"
         },
         "luis": {
           "position": "Agent associat",
@@ -750,7 +750,7 @@
         "defaultAgency": "RE/MAX Viven"
       },
       "header": {
-        "referenceShort": "Ref",
+        "referenceShort": "Ref.",
         "operationPrice": "Preu de l'operació"
       },
       "gallery": {
@@ -781,11 +781,11 @@
         "condition": "Conservació",
         "bedrooms": "Habitacions",
         "bathrooms": "Banys",
-        "toilets": "Lavabos / Aseos",
+        "toilets": "Lavabos",
         "orientation": "Orientació",
         "heating": "Calefacció",
         "kitchenType": "Tipus de Cuina",
-        "floorType": "Tipus de Sòl",
+        "floorType": "Tipus de paviment",
         "exteriorCarpentry": "Fusteria Exterior",
         "interiorCarpentry": "Fusteria Interior",
         "views": "Vistes",
@@ -822,7 +822,7 @@
       "titleStart": "Altres gestionen",
       "titleHighlight": "en massa",
       "titleEnd": "Nosaltres les cuidem una a una",
-      "description": "Gestió professional i integral del teu patrimoni immobiliari a Vilanova i La Geltrú",
+      "description": "Gestió professional i integral del teu patrimoni immobiliari a Vilanova i la Geltrú",
       "cta": {
         "contact": "Sol·licitar informació",
         "app": "Descarregar app"
@@ -830,7 +830,7 @@
     },
     "servicesSection": {
       "title": "Els nostres serveis premium",
-      "description": "Com a administradors de finques a Vilanova i La Geltrú, oferim una gestió eficient i professional per a la teva comunitat de propietaris.",
+      "description": "Com a administradors de finques a Vilanova i la Geltrú, oferim una gestió eficient i professional per a la teva comunitat de propietaris.",
       "cards": {
         "professionalExperience": {
           "title": "Experiència professional",
@@ -861,7 +861,7 @@
     "communityManagementSection": {
       "badge": "VIVEN +Plus",
       "title": "Una nova manera d'administrar la teva comunitat",
-      "description1": "A VIVEN trenquem amb el model antic i caduc d'Administrador de Comunitat. Entenem les Comunitats de Propietaris com petites empreses que s'han de gestionar amb un enfocament proactiu, proper, eficient i transparent.",
+      "description1": "A VIVEN trenquem amb el model antic i caduc d'Administrador de Comunitat. Entenem les Comunitats de Propietaris com a petites empreses que s'han de gestionar amb un enfocament proactiu, proper, eficient i transparent.",
       "description2": "Vosaltres sou els propietaris del patrimoni; nosaltres el gestionem amb la professionalitat i legalitat que ens caracteritza, i vetllem pel manteniment o increment de la seva valorització.",
       "description3": "Per això comptem amb un ampli equip de professionals qualificats en totes les matèries que pot requerir una Comunitat de Propietaris, per oferir un servei diferent, ràpid i eficaç.",
       "cta": {
@@ -931,10 +931,10 @@
       "badge": "Qui som",
       "titleStart": "Inverteix en alguna cosa que puguis tocar.",
       "titleHighlight": "Inverteix en Real Estate.",
-      "p1Part1": "és una empresa d'inversió immobiliària que dóna accés a",
+      "p1Part1": "és una empresa d'inversió immobiliària que dona accés a",
       "p1Highlight": "oportunitats úniques",
       "p1Part2": "no accessibles a través de la xarxa tradicional de bancs, fons d'inversió i societats patrimonials.",
-      "p2Part1": "El coneixement expert del mercat i una sòlida xarxa de contactes és el nostre",
+      "p2Part1": "El coneixement expert del mercat i una sòlida xarxa de contactes són el nostre",
       "p2Highlight": "avantatge competitiu.",
       "feature1": "12% anual de rendibilitat",
       "feature2": "Fons d'inversió a Espanya",
@@ -1024,7 +1024,7 @@
           "desc": "Viven Capital et permet participar, ja sigui mitjançant capital o deute, en projectes immobiliaris dels nostres col·laboradors certificats."
         },
         "step2": {
-          "title": "Obtingues alts rendiments",
+          "title": "Obtén alts rendiments",
           "desc": "En recuperar la inversió, rebràs els teus diners juntament amb la part proporcional dels beneficis generats."
         },
         "step3": {
@@ -1099,14 +1099,14 @@
       "officeTitle": "Oficina",
       "officeAddress": "C/ Pelegrí Ballester, 23 LOCAL VIVEN\n08800 Vilanova i la Geltrú",
       "phoneTitle": "Telèfons",
-      "emailTitle": "Email",
+      "emailTitle": "Correu electrònic",
       "formTitle": "Sol·liciti informació",
       "successTitle": "Sol·licitud rebuda!",
-      "successText": "Gràcies per contactar-nos. Ens posarem en contacte en breu.",
+      "successText": "Gràcies per contactar-nos. Ens posarem en contacte ben aviat.",
       "fields": {
         "name": "Nom",
         "namePlaceholder": "El teu nom complet",
-        "email": "Email",
+        "email": "Correu electrònic",
         "emailPlaceholder": "el-teu@email.com",
         "phone": "Telèfon",
         "phonePlaceholder": "+34 600 000 000",

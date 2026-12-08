@@ -239,7 +239,7 @@
   },
   "showcase": {
     "hero": {
-      "badge": "Agence immobilière de référence à Vilanova i la Geltrú et Garraf",
+      "badge": "Agence immobilière de référence à Vilanova i la Geltrú et dans le Garraf",
       "titleStart": "Trouvez la propriété de vos rêves avec",
       "titleHighlight": "Viven Immobilier",
       "description": "Nous vous accompagnons à chaque étape avec un service exclusif et personnalisé dans le Garraf. Trouvez votre nouveau chez-vous ou vendez votre bien au meilleur prix du marché.",
@@ -249,7 +249,7 @@
       },
       "metrics": {
         "properties": "Biens",
-        "region": "El Garraf",
+        "region": "Le Garraf",
         "specialists": "Spécialistes",
         "advised": "Conseillé"
       },
@@ -390,8 +390,8 @@
       "description": {
         "start": "Chez",
         "brand": "Viven",
-        "middle": "nous avons le plaisir de travailler avec des entreprises qui partagent les mêmes valeurs de",
-        "values": "Engagement, Transparence et Professionnalisme",
+        "middle": "nous avons le plaisir de travailler avec des entreprises qui partagent les mêmes valeurs",
+        "values": "d'Engagement, Transparence et Professionnalisme",
         "end": "que nous."
       },
       "aria": {
@@ -439,7 +439,7 @@
           },
           "globalExperience": {
             "title": "Expérience mondiale",
-            "description": "En 2025, nous avons uni la présence territoriale de VIVEN à l'expérience et à la puissance de la marque REMAX, Nº1 au MONDE en ventes."
+            "description": "En 2025, nous avons uni la présence territoriale de VIVEN à l'expérience et à la puissance de la marque RE/MAX, N° 1 au MONDE en ventes."
           }
         },
         "cta": "Voir les statistiques RE/MAX"
@@ -642,32 +642,32 @@
             "from400": "À partir de 400 €",
             "from600": "À partir de 600 €",
             "from800": "À partir de 800 €",
-            "from1000": "À partir de 1.000 €",
-            "from1500": "À partir de 1.500 €"
+            "from1000": "À partir de 1 000 €",
+            "from1500": "À partir de 1 500 €"
           },
           "sale": {
-            "from50000": "À partir de 50.000 €",
-            "from100000": "À partir de 100.000 €",
-            "from200000": "À partir de 200.000 €",
-            "from300000": "À partir de 300.000 €",
-            "from500000": "À partir de 500.000 €"
+            "from50000": "À partir de 50 000 €",
+            "from100000": "À partir de 100 000 €",
+            "from200000": "À partir de 200 000 €",
+            "from300000": "À partir de 300 000 €",
+            "from500000": "À partir de 500 000 €"
           }
         },
         "maxPrice": {
           "any": "Prix max. (N'importe lequel)",
           "rent": {
             "to800": "Jusqu'à 800 €",
-            "to1200": "Jusqu'à 1.200 €",
-            "to1500": "Jusqu'à 1.500 €",
-            "to2000": "Jusqu'à 2.000 €",
-            "to3000": "Jusqu'à 3.000 €"
+            "to1200": "Jusqu'à 1 200 €",
+            "to1500": "Jusqu'à 1 500 €",
+            "to2000": "Jusqu'à 2 000 €",
+            "to3000": "Jusqu'à 3 000 €"
           },
           "sale": {
-            "to150000": "Jusqu'à 150.000 €",
-            "to250000": "Jusqu'à 250.000 €",
-            "to400000": "Jusqu'à 400.000 €",
-            "to600000": "Jusqu'à 600.000 €",
-            "to1000000": "Jusqu'à 1.000.000 €"
+            "to150000": "Jusqu'à 150 000 €",
+            "to250000": "Jusqu'à 250 000 €",
+            "to400000": "Jusqu'à 400 000 €",
+            "to600000": "Jusqu'à 600 000 €",
+            "to1000000": "Jusqu'à 1 000 000 €"
           }
         }
       },
@@ -822,7 +822,7 @@
       "titleStart": "D'autres gèrent",
       "titleHighlight": "en masse",
       "titleEnd": "Nous les accompagnons une par une",
-      "description": "Gestion professionnelle et complète de votre patrimoine immobilier à Vilanova i La Geltrú",
+      "description": "Gestion professionnelle et complète de votre patrimoine immobilier à Vilanova i la Geltrú",
       "cta": {
         "contact": "Demander des informations",
         "app": "Télécharger l'application"
@@ -830,7 +830,7 @@
     },
     "servicesSection": {
       "title": "Nos services premium",
-      "description": "En tant qu'administrateurs de copropriété à Vilanova i La Geltrú, nous offrons une gestion efficace et professionnelle pour votre copropriété.",
+      "description": "En tant qu'administrateurs de copropriété à Vilanova i la Geltrú, nous offrons une gestion efficace et professionnelle pour votre copropriété.",
       "cards": {
         "professionalExperience": {
           "title": "Expérience professionnelle",

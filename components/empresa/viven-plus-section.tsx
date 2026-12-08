@@ -7,7 +7,7 @@ export default async function VivenPlusSection() {
   const t = await getTranslations("empresa.vivenPlusSection")
 
   return (
-    <section className="py-16 md:py-24 bg-gray-50">
+    <section className="py-16 md:py-24 bg-gray-50 overflow-x-hidden">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center mb-16">
           <div className="inline-block bg-red-100 text-red-600 px-4 py-1 rounded-full text-sm font-medium mb-6">
@@ -90,8 +90,8 @@ export default async function VivenPlusSection() {
                   className="w-full h-auto"
                 />
               </div>
-              <div className="absolute top-0 left-0 w-full h-full bg-red-500 rounded-xl transform -translate-x-6 -translate-y-6 -z-10"></div>
-              <div className="absolute bottom-0 right-0 w-full h-full bg-blue-600 rounded-xl transform translate-x-6 translate-y-6 -z-20"></div>
+              <div className="absolute top-0 left-0 w-full h-full bg-red-500 rounded-xl transform -translate-x-3 -translate-y-3 sm:-translate-x-6 sm:-translate-y-6 -z-10"></div>
+              <div className="absolute bottom-0 right-0 w-full h-full bg-blue-600 rounded-xl transform translate-x-3 translate-y-3 sm:translate-x-6 sm:translate-y-6 -z-20"></div>
             </div>
           </div>
         </div>

@@ -169,7 +169,7 @@ export default function TeamSection() {
 
             {/* Paginación del equipo */}
             {totalPages > 1 && (
-              <div className="mt-12 flex items-center justify-center gap-2">
+              <div className="mt-12 flex flex-wrap items-center justify-center gap-2">
                 <button
                   type="button"
                   disabled={currentPage === 1}
@@ -311,15 +311,15 @@ export default function TeamSection() {
                 <div className="space-y-3">
                   {activeTeamMember.email && (
                     <div className="flex items-center">
-                      <Mail className="h-5 w-5 text-blue-600 mr-3" />
-                      <a href={`mailto:${activeTeamMember.email}`} className="text-gray-700 hover:text-blue-600">
+                      <Mail className="h-5 w-5 text-blue-600 mr-3 shrink-0" />
+                      <a href={`mailto:${activeTeamMember.email}`} className="text-gray-700 hover:text-blue-600 break-all">
                         {activeTeamMember.email}
                       </a>
                     </div>
                   )}
                   {activeTeamMember.phone && (
                     <div className="flex items-center">
-                      <Phone className="h-5 w-5 text-blue-600 mr-3" />
+                      <Phone className="h-5 w-5 text-blue-600 mr-3 shrink-0" />
                       <a href={`tel:${activeTeamMember.phone}`} className="text-gray-700 hover:text-blue-600">
                         {activeTeamMember.phone}
                       </a>
@@ -327,7 +327,7 @@ export default function TeamSection() {
                   )}
                   {activeTeamMember.whatsapp && (
                     <div className="flex items-center">
-                      <MessageCircle className="h-5 w-5 text-green-600 mr-3" />
+                      <MessageCircle className="h-5 w-5 text-green-600 mr-3 shrink-0" />
                       <a
                         href={activeTeamMember.whatsapp}
                         target="_blank"
@@ -340,7 +340,7 @@ export default function TeamSection() {
                   )}
                   {activeTeamMember.linkedin && (
                     <div className="flex items-center">
-                      <Linkedin className="h-5 w-5 text-blue-600 mr-3" />
+                      <Linkedin className="h-5 w-5 text-blue-600 mr-3 shrink-0" />
                       <a
                         href={activeTeamMember.linkedin}
                         target="_blank"
@@ -382,7 +382,7 @@ export default function TeamSection() {
               <button
                 type="button"
                 onClick={() => setSelectedGalleryPhoto(null)}
-                className="absolute -top-12 right-0 bg-white/90 hover:bg-white text-gray-900 size-9 rounded-full font-bold flex items-center justify-center"
+                className="absolute top-2 right-2 sm:-top-12 sm:right-0 bg-white/90 hover:bg-white text-gray-900 size-9 rounded-full font-bold flex items-center justify-center"
                 aria-label="Cerrar imagen"
               >
                 ✕

@@ -20,27 +20,27 @@ export default async function Services() {
                     <h2 className="text-2xl font-semibold mt-4">{t("cards.communityManagement.title")}</h2>
                     <div className="my-3 space-y-3">
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.communityManagement.items.0")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.communityManagement.items.1")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.communityManagement.items.2")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.communityManagement.items.3")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.communityManagement.items.4")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.communityManagement.items.5")}</span>
                         </div>
                     </div>
@@ -55,23 +55,23 @@ export default async function Services() {
                     <h2 className="text-2xl font-semibold mt-4">{t("cards.realEstateManagement.title")}</h2>
                     <div className="my-3 space-y-3">
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.realEstateManagement.items.0")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.realEstateManagement.items.1")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.realEstateManagement.items.2")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.realEstateManagement.items.3")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.realEstateManagement.items.4")}</span>
                         </div>
                     </div>
@@ -86,23 +86,23 @@ export default async function Services() {
                     <h2 className="text-2xl font-semibold mt-4">{t("cards.newConstructionServices.title")}</h2>
                     <div className="my-3 space-y-3">
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.newConstructionServices.items.0")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.newConstructionServices.items.1")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.newConstructionServices.items.2")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.newConstructionServices.items.3")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.newConstructionServices.items.4")}</span>
                         </div>
                     </div>
@@ -117,11 +117,11 @@ export default async function Services() {
                     <h2 className="text-2xl font-semibold mt-4">{t("cards.legalAdvice.title")}</h2>
                     <div className="my-3 space-y-3">
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.legalAdvice.items.0")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.legalAdvice.items.1")}</span>
                         </div>
                     </div>
@@ -135,15 +135,15 @@ export default async function Services() {
                     <h2 className="text-2xl font-semibold mt-4">{t("cards.budgetControl.title")}</h2>
                     <div className="my-3 space-y-3">
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.budgetControl.items.0")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.budgetControl.items.1")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.budgetControl.items.2")}</span>
                         </div>
                     </div>
@@ -158,15 +158,15 @@ export default async function Services() {
                     <h2 className="text-2xl font-semibold mt-4">{t("cards.incidentControl.title")}</h2>
                     <div className="my-3 space-y-3">
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.incidentControl.items.0")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.incidentControl.items.1")}</span>
                         </div>
                         <div className="flex flex-row items-center gap-x-2">
-                            <CircleCheck className="text-green-500" size={20} />
+                            <CircleCheck className="text-green-500 shrink-0" size={20} />
                             <span className="text-neutral-500">{t("cards.incidentControl.items.2")}</span>
                         </div>
                     </div>

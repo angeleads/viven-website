@@ -22,7 +22,7 @@ export default function PartnersSection() {
     { id: 6, name: "C&C", logo: "/logos/partners/c&c-logo.png", website: "https://www.example.com" },
     { id: 7, name: "Botanics", logo: "/logos/partners/botanics-logo.png", website: "https://www.example.com" },
     { id: 8, name: "Finestec", logo: "/logos/partners/finestec-logo.png", website: "https://www.example.com" },
-    { id: 9, name: "Ocsara", logo: "/logos/partners/ocasar-logo.png", website: "https://www.example.com" },
+    { id: 9, name: "Ocasar", logo: "/logos/partners/ocasar-logo.png", website: "https://www.example.com" },
     { id: 10, name: "Ventanas", logo: "/logos/partners/ventana-logo.png", website: "https://www.example.com" },
   ]
 

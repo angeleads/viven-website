@@ -15,7 +15,7 @@ export default async function ContactMap() {
             </div>
   
             <div className="bg-white rounded-xl shadow-lg overflow-hidden">
-              <div className="aspect-w-16 aspect-h-9">
+              <div className="w-full h-[300px] sm:h-[400px] md:h-[450px]">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3001.013742250933!2d1.7202775!3d41.221471!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a386fbdda9e279%3A0x1beaed70bdc17530!2sCarrer%20de%20Pelegr%C3%AD%20Ballester%2C%2023%2C%2008800%20Vilanova%20i%20la%20Geltr%C3%BA%2C%20Barcelona!5e0!3m2!1sfr!2ses!4v1746291062246!5m2!1ses!2ses" 
                   width="100%"

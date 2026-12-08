@@ -10,7 +10,7 @@ export default async function Hero() {
       <div className="absolute inset-0 bg-gradient-to-r from-blue-900 via-red-500 to-blue-800 opacity-50"></div>
       <div className="container mx-auto px-6 relative text-white flex flex-col md:flex-row items-center">
         <div className="max-w-4xl">
-          <h1 className="text-5xl md:text-7xl font-bold mb-6">
+          <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold mb-6">
             {t("titleStart")} <span className="text-red-500 underline">{t("titleHighlight")}</span> <br />
             {t("titleEnd")}
           </h1>
@@ -18,11 +18,11 @@ export default async function Hero() {
           <p className="text-white">{t("descriptionStart")} <span className="font-bold">{t("descriptionHighlight")}</span>. {t("descriptionEnd")}</p>
 
 
-          <div className="my-3 space-y-2 space-x-2">
-            <button className="bg-blue-600 text-white px-8 py-4 rounded-full hover:bg-blue-700 transition-all inline-flex items-center justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 my-4">
+            <button className="bg-blue-600 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-full hover:bg-blue-700 transition-all inline-flex items-center justify-center">
               {t("cta.primary")}
             </button>
-            <button className="bg-white text-blue-600 px-8 py-4 rounded-full hover:bg-gray-100 transition-all inline-flex items-center justify-center">
+            <button className="bg-white text-blue-600 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full hover:bg-gray-100 transition-all inline-flex items-center justify-center">
               {t("cta.secondary")}
             </button>
           </div>

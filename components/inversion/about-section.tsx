@@ -5,18 +5,18 @@ export default function AboutSection() {
   const t = useTranslations("inversion.about");
 
   return (
-    <section id="nosotros" className="py-20 md:py-28 bg-gray-50">
+    <section id="nosotros" className="py-20 md:py-28 bg-gray-50 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div className="relative">
-            <div className="relative aspect-[4/3] sm:aspect-[3/4] rounded-2xl overflow-hidden shadow-xl bg-slate-200">
+            <div className="relative aspect-[4/3] lg:aspect-[3/4] rounded-2xl overflow-hidden shadow-xl bg-slate-200">
               <img
                 src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200"
                 alt={t("imageAlt")}
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="hidden sm:block absolute -bottom-6 -right-6 bg-slate-900 text-white p-6 rounded-2xl shadow-2xl max-w-xs border border-slate-800">
+            <div className="hidden sm:block absolute -bottom-6 right-4 lg:-right-6 bg-slate-900 text-white p-6 rounded-2xl shadow-2xl max-w-xs border border-slate-800">
               <div className="text-4xl font-extrabold text-blue-500">{t("badgeProfitValue")}</div>
               <div className="text-sm text-gray-300 mt-1">{t("badgeProfitText")}</div>
             </div>

@@ -49,7 +49,7 @@ export default function ProductsSection() {
           {products.map((p) => (
             <div
               key={p.name}
-              className={`relative rounded-2xl p-8 flex flex-col justify-between transition-all ${
+              className={`relative rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all ${
                 p.featured
                   ? "bg-slate-900 text-white shadow-2xl ring-2 ring-blue-600"
                   : "bg-white text-gray-900 border border-gray-200 shadow-md hover:shadow-xl"
@@ -87,7 +87,7 @@ export default function ProductsSection() {
               </div>
 
               <div
-                className={`mt-8 pt-6 border-t grid grid-cols-2 gap-4 ${
+                className={`mt-8 pt-6 border-t grid grid-cols-2 gap-3 sm:gap-4 ${
                   p.featured ? "border-slate-800" : "border-gray-100"
                 }`}
               >
@@ -95,7 +95,7 @@ export default function ProductsSection() {
                   <div className={`text-xs uppercase tracking-wider font-medium ${p.featured ? "text-gray-400" : "text-gray-500"}`}>
                     {t("labels.profitability")}
                   </div>
-                  <div className={`text-xl font-bold mt-1 ${p.featured ? "text-blue-400" : "text-blue-600"}`}>
+                  <div className={`text-lg sm:text-xl font-bold mt-1 ${p.featured ? "text-blue-400" : "text-blue-600"}`}>
                     {p.irr}
                   </div>
                 </div>
@@ -103,7 +103,7 @@ export default function ProductsSection() {
                   <div className={`text-xs uppercase tracking-wider font-medium ${p.featured ? "text-gray-400" : "text-gray-500"}`}>
                     {t("labels.horizon")}
                   </div>
-                  <div className={`text-xl font-bold mt-1 ${p.featured ? "text-white" : "text-gray-900"}`}>
+                  <div className={`text-lg sm:text-xl font-bold mt-1 ${p.featured ? "text-white" : "text-gray-900"}`}>
                     {p.time}
                   </div>
                 </div>

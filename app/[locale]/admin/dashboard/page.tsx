@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 import Image from "next/image";
 import {
   createUserWithEmailAndPassword,
@@ -300,21 +300,21 @@ export default function EmployeeDashboard() {
     <div className="min-h-screen bg-slate-50 text-slate-900">
       {/* Header Corporativo */}
       <header className="bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2">
             <Image
               src="/logos/logo-viven-remax-black-red.png"
               alt="Viven Inmobiliaria"
               width={100}
               height={30}
-              className="h-12 w-auto"
+              className="h-9 sm:h-12 w-auto shrink-0 object-contain"
             />
             <span className="text-xs text-slate-400 font-medium ml-2 hidden sm:inline">
               | {isAdmin ? "Backoffice Dirección" : "Portal de gestión"}
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             {isAdmin && (
               <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
                 <button
@@ -584,7 +584,7 @@ export default function EmployeeDashboard() {
           onClick={() => setShowPasswordModal(false)}
         >
           <div
-            className="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 border border-slate-200 shadow-2xl space-y-5"
+            className="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 border border-slate-200 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
