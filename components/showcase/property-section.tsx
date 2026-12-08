@@ -47,20 +47,20 @@ export default function PropertySection({
   }, [locale, hasInjectedData, initialProperties, initialLoading]);
 
   return (
-    <section className="py-20 bg-white">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+    <section className="py-20 md:py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-3">
               {t("title")}
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl">
+            <p className="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
               {t("description")}
             </p>
           </div>
           <Link
             href="/propiedades"
-            className="mt-6 md:mt-0 inline-flex items-center text-blue-600 font-medium hover:text-blue-800 transition-colors"
+            className="mt-4 md:mt-0 inline-flex items-center text-blue-600 font-semibold hover:text-blue-700 transition-colors shrink-0"
           >
             {t("viewAll")}
             <ArrowRight size={18} className="ml-2" />

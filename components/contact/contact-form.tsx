@@ -93,17 +93,17 @@ export default function ContactForm() {
   }
   
   return (
-    <section id="contactForm" className="py-16 bg-gray-50">
-      <div className="container mx-auto px-4">
+    <section id="contactForm" className="py-20 md:py-24 bg-slate-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{t("title")}</h2>
-            <p className="text-lg text-gray-600">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">{t("title")}</h2>
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
               {t("description")}
             </p>
           </div>
 
-          <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
             <div className="p-8">
               {formStatus === "success" ? (
                 <div className="text-center py-12">

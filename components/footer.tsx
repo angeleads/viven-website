@@ -20,8 +20,8 @@ export default function Footer() {
   const t = useTranslations("footer");
 
   return (
-    <footer className="bg-gray-900 text-white pt-16 pb-8">
-      <div className="container mx-auto px-4">
+    <footer className="bg-slate-950 text-white pt-16 pb-8 border-t border-slate-800/80">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-12">
           <div className="sm:col-span-2 lg:col-span-1 max-w-md">
             <div className="flex items-center gap-4 mb-4 flex-wrap">

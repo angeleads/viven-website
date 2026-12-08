@@ -1,108 +1,74 @@
-import type React from "react"
-import { Briefcase, ListChecks, Wrench, Scale, PieChart, Home } from "lucide-react"
-import { getTranslations } from "next-intl/server"
+import {
+  Briefcase,
+  ListChecks,
+  Wrench,
+  Scale,
+  PieChart,
+  Home,
+} from "lucide-react";
+import { getTranslations } from "next-intl/server";
+import { SectionHeader } from "@/components/design-system/section-header";
 
 export default async function ServicesSection() {
-  const t = await getTranslations("administradorDeFincas.servicesSection")
+  const t = await getTranslations("administradorDeFincas.servicesSection");
+
+  const cards = [
+    {
+      icon: <Briefcase className="h-6 w-6 text-blue-600" />,
+      title: t("cards.professionalExperience.title"),
+      description: t("cards.professionalExperience.description"),
+    },
+    {
+      icon: <ListChecks className="h-6 w-6 text-blue-600" />,
+      title: t("cards.efficientManagement.title"),
+      description: t("cards.efficientManagement.description"),
+    },
+    {
+      icon: <Wrench className="h-6 w-6 text-blue-600" />,
+      title: t("cards.comprehensiveMaintenance.title"),
+      description: t("cards.comprehensiveMaintenance.description"),
+    },
+    {
+      icon: <Scale className="h-6 w-6 text-blue-600" />,
+      title: t("cards.legalAdvice.title"),
+      description: t("cards.legalAdvice.description"),
+    },
+    {
+      icon: <PieChart className="h-6 w-6 text-blue-600" />,
+      title: t("cards.transparentFinancialManagement.title"),
+      description: t("cards.transparentFinancialManagement.description"),
+    },
+    {
+      icon: <Home className="h-6 w-6 text-blue-600" />,
+      title: t("cards.communityImprovement.title"),
+      description: t("cards.communityImprovement.description"),
+    },
+  ];
 
   return (
-    <section className="py-20 bg-white">
-      <div className="container mx-auto px-6">
-        <h2 className="text-4xl font-bold text-center mb-6">
-          {t("title")}
-        </h2>
-        <p className="text-xl text-gray-600 text-center mb-16 max-w-3xl mx-auto">
-          {t("description")}
-        </p>
+    <section className="py-20 md:py-24 bg-slate-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeader title={t("title")} description={t("description")} />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div
-            className="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all group"
-          >
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {cards.map((card) => (
             <div
-              className="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center mb-4"
+              key={card.title}
+              className="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-200 transition-all duration-300"
             >
-              <Briefcase className="h-10 w-10 text-blue-600" />
+              <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-5">
+                {card.icon}
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 mb-3">
+                {card.title}
+              </h3>
+              <p className="text-slate-600 leading-relaxed">
+                {card.description}
+              </p>
             </div>
-            <h3 className="text-2xl font-bold mb-4">{t("cards.professionalExperience.title")}</h3>
-            <p className="text-gray-600">
-              {t("cards.professionalExperience.description")}
-            </p>
-          </div>
-
-          <div
-            className="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all group"
-          >
-            <div
-              className="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center mb-4"
-            >
-              <ListChecks className="h-10 w-10 text-blue-600"/>
-            </div>
-            <h3 className="text-2xl font-bold mb-4">{t("cards.efficientManagement.title")}</h3>
-            <p className="text-gray-600">
-              {t("cards.efficientManagement.description")}
-            </p>
-          </div>
-
-          <div
-            className="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all group"
-          >
-            <div
-              className="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center mb-4"
-            >
-              <Wrench className="h-10 w-10 text-blue-600"/>
-            </div>
-            <h3 className="text-2xl font-bold mb-4">{t("cards.comprehensiveMaintenance.title")}</h3>
-            <p className="text-gray-600">
-              {t("cards.comprehensiveMaintenance.description")}
-            </p>
-          </div>
-
-          <div
-            className="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all group"
-          >
-            <div
-              className="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center mb-4"
-            >
-              <Scale className="h-10 w-10 text-blue-600"/>
-            </div>
-            <h3 className="text-2xl font-bold mb-4">{t("cards.legalAdvice.title")}</h3>
-            <p className="text-gray-600">
-              {t("cards.legalAdvice.description")}
-            </p>
-          </div>
-
-          <div
-            className="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all group"
-          >
-            <div
-              className="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center mb-4"
-            >
-              <PieChart className="h-10 w-10 text-blue-600"/>
-            </div>
-            <h3 className="text-2xl font-bold mb-4">
-              {t("cards.transparentFinancialManagement.title")}
-            </h3>
-            <p className="text-gray-600">
-              {t("cards.transparentFinancialManagement.description")}
-            </p>
-          </div>
-
-          <div
-            className="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all group"
-          >
-            <div
-              className="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center mb-4"
-            >
-              <Home className="h-10 w-10 text-blue-600"/>
-            </div>
-            <h3 className="text-2xl font-bold mb-4">{t("cards.communityImprovement.title")}</h3>
-            <p className="text-gray-600">
-              {t("cards.communityImprovement.description")}
-            </p>
-          </div>
+          ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

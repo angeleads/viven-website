@@ -35,12 +35,12 @@ export default function ProductsSection() {
   ];
 
   return (
-    <section id="inversiones" className="py-20 md:py-28 bg-white">
+    <section id="inversiones" className="py-20 md:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto">
           <span className="text-blue-600 text-xs font-bold uppercase tracking-widest">{t("badge")}</span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-gray-900">{t("title")}</h2>
-          <p className="mt-3 text-gray-600">
+          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">{t("title")}</h2>
+          <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
             {t("description")}
           </p>
         </div>
@@ -51,8 +51,8 @@ export default function ProductsSection() {
               key={p.name}
               className={`relative rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all ${
                 p.featured
-                  ? "bg-slate-900 text-white shadow-2xl ring-2 ring-blue-600"
-                  : "bg-white text-gray-900 border border-gray-200 shadow-md hover:shadow-xl"
+                  ? "bg-slate-950 text-white shadow-2xl ring-2 ring-blue-600"
+                  : "bg-white text-slate-900 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-200"
               }`}
             >
               {p.featured && (

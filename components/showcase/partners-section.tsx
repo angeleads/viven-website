@@ -51,11 +51,11 @@ export default function PartnersSection() {
         }
       `}</style>
 
-      <div className="container mx-auto px-4 mb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{t("title")}</h2>
-          <p className="text-lg text-gray-600">
-            {t("description.start")} <span className="font-bold">{t("description.brand")}</span> {t("description.middle")} <span className="font-bold">{t("description.values")}</span> {t("description.end")}
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">{t("title")}</h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+            {t("description.start")} <span className="font-bold text-slate-900">{t("description.brand")}</span> {t("description.middle")} <span className="font-bold text-slate-900">{t("description.values")}</span> {t("description.end")}
           </p>
         </div>
       </div>

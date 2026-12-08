@@ -196,7 +196,7 @@ export default function Hero({
       <div className="absolute -bottom-24 -left-24 w-[30rem] h-[30rem] bg-red-600/15 rounded-full blur-3xl pointer-events-none z-10" />
 
       {/* Grid Principal */}
-      <div className="container mx-auto px-4 relative z-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* COLUMNA IZQUIERDA (7 columnas) */}
           <div

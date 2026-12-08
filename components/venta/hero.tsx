@@ -36,24 +36,29 @@ export default function Hero({
   const hasActiveFilters = Object.values(filters).some((val) => val !== "");
 
   return (
-    <section className="relative bg-gradient-to-r from-blue-900 via-blue-800 to-blue-900 py-20 md:py-28">
+    <section className="relative bg-slate-950 pt-32 pb-20 md:pt-36 md:pb-24 overflow-hidden">
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-black/50 z-10"></div>
         <div
-          className="absolute inset-0 z-0 bg-cover bg-center"
+          className="absolute inset-0 z-0 bg-cover bg-center scale-105"
           style={{
             backgroundImage: "url('/pictures/venta-backround.png')",
-            filter: "blur(2px)",
           }}
-        ></div>
+        />
+        <div className="absolute inset-0 z-10 bg-gradient-to-r from-slate-950/92 via-slate-950/82 to-blue-950/75" />
+        <div className="absolute inset-0 z-10 bg-black/40 pointer-events-none" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/50 pointer-events-none" />
       </div>
 
-      <div className="container mx-auto px-4 relative z-20">
-        <div className="max-w-4xl mx-auto text-center mt-6 md:mt-0">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6">
+      {/* Ambient glows */}
+      <div className="absolute -top-24 -right-24 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none z-10" />
+      <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-red-600/10 rounded-full blur-3xl pointer-events-none z-10" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+        <div className="max-w-4xl mx-auto text-center">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-4 sm:mb-6">
             {t("title")}
           </h1>
-          <p className="text-base sm:text-lg md:text-xl text-white/90 mb-6 sm:mb-8">
+          <p className="text-base sm:text-lg md:text-xl text-slate-200 leading-relaxed mb-6 sm:mb-8">
             {t("description")}
           </p>
 

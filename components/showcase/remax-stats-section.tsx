@@ -11,9 +11,9 @@ export default function RemaxStatsSection() {
   const [activeTab, setActiveTab] = useState<"europe" | "global">("europe")
 
   return (
-    <section className="relative py-16 md:py-24 bg-gradient-to-b from-blue-900 to-blue-800 text-white overflow-hidden">
+    <section className="relative py-20 md:py-24 bg-gradient-to-b from-slate-950 via-blue-950 to-slate-900 text-white overflow-hidden">
       {/* Background Globe: Scaled up and anchored further down & to the right */}
-      <div className="absolute right-[-140px] bottom-[-100px] md:right-[-120px] md:bottom-[-120px] lg:right-[-80px] lg:bottom-[-150px] xl:right-[-130px] xl:bottom-[-10px] w-[450px] h-[450px] md:w-[650px] md:h-[650px] lg:w-[800px] lg:h-[800px] opacity-40 pointer-events-none z-0 select-none transition-all duration-500">
+      <div className="absolute right-[-140px] bottom-[-100px] md:right-[-120px] md:bottom-[-120px] lg:right-[-80px] lg:bottom-[-150px] xl:right-[-130px] xl:bottom-[-10px] w-[450px] h-[450px] md:w-[650px] md:h-[650px] lg:w-[800px] lg:h-[800px] opacity-30 pointer-events-none z-0 select-none transition-all duration-500">
         <Image
           src="/logos/globo-2026-logo.png"
           alt="RE/MAX Globe"
@@ -23,31 +23,31 @@ export default function RemaxStatsSection() {
         />
       </div>
 
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="max-w-4xl mx-auto text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">{t("title")}</h2>
-          <div className="inline-block bg-red-600 text-white px-4 py-1 rounded-full text-sm font-medium mb-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-3xl mx-auto text-center mb-12">
+          <div className="inline-block bg-red-600/90 text-white px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-4">
             {t("quarter")}
           </div>
-          <p className="text-lg text-white/90">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">{t("title")}</h2>
+          <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
             {t("description")}
           </p>
         </div>
 
         {/* Tabs */}
         <div className="flex justify-center mb-12">
-          <div className="inline-flex rounded-lg p-1 bg-blue-800/50 backdrop-blur-sm">
+          <div className="inline-flex rounded-xl p-1 bg-white/10 border border-white/15 backdrop-blur-md">
             <button
-              className={`px-6 py-2 rounded-l-xl font-medium transition-colors ${
-                activeTab === "europe" ? "bg-white text-blue-900" : "text-white hover:bg-white/10"
+              className={`px-6 py-2 rounded-lg text-sm font-semibold transition-colors ${
+                activeTab === "europe" ? "bg-white text-slate-900 shadow-sm" : "text-slate-200 hover:bg-white/10"
               }`}
               onClick={() => setActiveTab("europe")}
             >
               {t("tabs.europe")}
             </button>
             <button
-              className={`px-6 py-2 rounded-r-xl font-medium transition-colors ${
-                activeTab === "global" ? "bg-white text-blue-900" : "text-white hover:bg-white/10"
+              className={`px-6 py-2 rounded-lg text-sm font-semibold transition-colors ${
+                activeTab === "global" ? "bg-white text-slate-900 shadow-sm" : "text-slate-200 hover:bg-white/10"
               }`}
               onClick={() => setActiveTab("global")}
             >

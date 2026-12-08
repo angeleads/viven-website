@@ -72,19 +72,19 @@ export default function ContactSection() {
   }
 
   return (
-    <section className="py-20">
-      <div className="container mx-auto px-4">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{t("contact.hero.title")}</h2>
-          <p className="text-lg text-gray-600">
+    <section className="py-20 md:py-24 bg-slate-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">{t("contact.hero.title")}</h2>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             {t("contact.hero.description")}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div className="bg-white rounded-xl shadow-2xl overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
             <div className="p-8">
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">{t("contact.form.title")}</h3>
+              <h3 className="text-2xl font-bold text-slate-900 mb-6">{t("contact.form.title")}</h3>
 
               {formStatus === "success" && (
                 <div className="mb-6 p-4 bg-green-100 text-green-700 rounded-xl text-center font-medium">
